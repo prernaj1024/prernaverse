@@ -1,0 +1,66 @@
+{
+  "id": "a4-next",
+  "duration": 4.18,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.37999999999999995,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.7599999999999999,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 1.14,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.5199999999999998,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.8999999999999997,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 2.28,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.6599999999999997,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 3.0399999999999996,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 3.4199999999999995,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 3.7999999999999994,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 4.13,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 2.09,
+      "text": "Two project slots are still open."
+    },
+    {
+      "t": 2.09,
+      "end": 4.18,
+      "text": "They'll fill as I build."
+    }
+  ]
+}

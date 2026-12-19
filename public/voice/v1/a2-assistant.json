@@ -1,0 +1,77 @@
+{
+  "id": "a2-assistant",
+  "duration": 5.251,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.35,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.7,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 1.05,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.4,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.75,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 2.1,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.45,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 2.801,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 3.151,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 3.501,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 3.851,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 4.201,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 4.551,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 4.901,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 5.201,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 5.251,
+      "text": "Shoppers can also ask Aakruti in chat about a piece, a category, or an order."
+    }
+  ]
+}

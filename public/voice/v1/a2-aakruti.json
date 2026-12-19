@@ -1,0 +1,86 @@
+{
+  "id": "a2-aakruti",
+  "duration": 3.082,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.193,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.385,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 0.578,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 0.77,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 0.963,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 1.156,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 1.348,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 1.541,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 1.734,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.926,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 2.119,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 2.311,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.504,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 2.697,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 2.889,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 3.032,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 1.541,
+      "text": "This is Aakruti."
+    },
+    {
+      "t": 1.541,
+      "end": 3.082,
+      "text": "It's an e-commerce web app, and it's the main project in this portfolio."
+    }
+  ]
+}

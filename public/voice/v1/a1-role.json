@@ -1,0 +1,27 @@
+{
+  "id": "a1-role",
+  "duration": 5.564,
+  "visemes": [
+    { "t": 0, "viseme": "viseme_aa" },
+    { "t": 0.35, "viseme": "viseme_E" },
+    { "t": 0.7, "viseme": "viseme_I" },
+    { "t": 1.04, "viseme": "viseme_O" },
+    { "t": 1.39, "viseme": "viseme_U" },
+    { "t": 1.74, "viseme": "viseme_PP" },
+    { "t": 2.09, "viseme": "viseme_aa" },
+    { "t": 2.43, "viseme": "viseme_E" },
+    { "t": 2.78, "viseme": "viseme_I" },
+    { "t": 3.13, "viseme": "viseme_O" },
+    { "t": 3.48, "viseme": "viseme_U" },
+    { "t": 3.83, "viseme": "viseme_PP" },
+    { "t": 4.17, "viseme": "viseme_aa" },
+    { "t": 4.52, "viseme": "viseme_E" },
+    { "t": 4.87, "viseme": "viseme_I" },
+    { "t": 5.22, "viseme": "viseme_O" },
+    { "t": 5.52, "viseme": "viseme_sil" }
+  ],
+  "sentences": [
+    { "t": 0, "end": 2.78, "text": "I'm a software development intern." },
+    { "t": 2.78, "end": 5.564, "text": "I build full-stack web apps and practical AI workflows." }
+  ]
+}

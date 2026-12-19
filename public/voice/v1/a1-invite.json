@@ -1,0 +1,26 @@
+{
+  "id": "a1-invite",
+  "duration": 5.251,
+  "visemes": [
+    { "t": 0, "viseme": "viseme_aa" },
+    { "t": 0.35, "viseme": "viseme_E" },
+    { "t": 0.7, "viseme": "viseme_I" },
+    { "t": 1.05, "viseme": "viseme_O" },
+    { "t": 1.4, "viseme": "viseme_U" },
+    { "t": 1.75, "viseme": "viseme_PP" },
+    { "t": 2.1, "viseme": "viseme_aa" },
+    { "t": 2.45, "viseme": "viseme_E" },
+    { "t": 2.8, "viseme": "viseme_I" },
+    { "t": 3.15, "viseme": "viseme_O" },
+    { "t": 3.5, "viseme": "viseme_U" },
+    { "t": 3.85, "viseme": "viseme_PP" },
+    { "t": 4.2, "viseme": "viseme_aa" },
+    { "t": 4.55, "viseme": "viseme_E" },
+    { "t": 4.9, "viseme": "viseme_I" },
+    { "t": 5.2, "viseme": "viseme_sil" }
+  ],
+  "sentences": [
+    { "t": 0, "end": 2.62, "text": "I'd rather show you my work than list claims." },
+    { "t": 2.62, "end": 5.251, "text": "Scroll down, or ask me something." }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "a2-product",
+  "duration": 3.239,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.294,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.589,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 0.883,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.178,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.472,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 1.767,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.061,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 2.356,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 2.65,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 2.945,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 3.189,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 3.239,
+      "text": "Open a product, and you get a page with its details."
+    }
+  ]
+}

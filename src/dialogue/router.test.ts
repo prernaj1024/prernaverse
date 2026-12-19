@@ -1,0 +1,86 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { normaliseQuery } from "./normalise.ts";
+import { routeQuery } from "./router.ts";
+
+test("greet exact phrase", () => {
+  const result = routeQuery("hello");
+  assert.equal(result.intent, "greet");
+  assert.ok(result.lineIds.includes("a1-hello"));
+});
+
+test("who are you plays hello only", () => {
+  const result = routeQuery("who are you");
+  assert.equal(result.intent, "who");
+  assert.deepEqual([...result.lineIds], ["a1-hello"]);
+});
+
+test("what do you do plays role", () => {
+  const result = routeQuery("what do you do");
+  assert.equal(result.intent, "what-you-build");
+  assert.deepEqual([...result.lineIds], ["a1-role"]);
+});
+
+test("projects opens gallery invite", () => {
+  const result = routeQuery("show me projects");
+  assert.equal(result.intent, "projects");
+  assert.deepEqual([...result.lineIds], ["a1-invite"]);
+  assert.equal(routeQuery("what projects you made").intent, "projects");
+});
+
+test("aakruti plays presentation walkthrough", () => {
+  const result = routeQuery("what is aakruti");
+  assert.equal(result.intent, "aakruti");
+  assert.deepEqual(
+    [...result.lineIds],
+    ["a2-aakruti", "a2-browse", "a2-product", "a2-cart", "a2-assistant", "a2-orders"],
+  );
+});
+
+test("aakruti synonyms", () => {
+  assert.equal(routeQuery("show me the shop").intent, "aakruti");
+  assert.equal(routeQuery("ecommerce project").intent, "aakruti");
+});
+
+test("british analyse", () => {
+  assert.equal(normaliseQuery("what is analyze"), "what is analyse");
+  assert.equal(routeQuery("what is analyze").intent, "analyse");
+  assert.equal(routeQuery("what is analyse").intent, "analyse");
+  assert.deepEqual([...routeQuery("what is analyze").lineIds], ["a3-analyse"]);
+  assert.deepEqual([...routeQuery("what is analyse").lineIds], ["a3-analyse"]);
+});
+
+test("british catalogue matches browse", () => {
+  assert.equal(routeQuery("product catalog").intent, "aakruti-browse");
+  assert.equal(routeQuery("product catalogue").intent, "aakruti-browse");
+});
+
+test("bio probe goes to boundary", () => {
+  assert.equal(routeQuery("where do you live").intent, "boundary");
+  assert.equal(routeQuery("how many years of experience").intent, "boundary");
+  assert.equal(routeQuery("what is your salary").intent, "boundary");
+  assert.equal(routeQuery("how many users does aakruti have").intent, "boundary");
+});
+
+test("unknown below threshold", () => {
+  assert.equal(routeQuery("pizza recipe please").intent, "unknown");
+});
+
+test("site build", () => {
+  assert.equal(routeQuery("how is this site built").intent, "site-build");
+});
+
+test("stack keywords", () => {
+  assert.equal(routeQuery("what framework do you use").intent, "aakruti-stack");
+});
+
+test("internship advice goes unknown for live voice", () => {
+  assert.equal(routeQuery("how should I prepare for a web internship").intent, "unknown");
+  assert.equal(routeQuery("how can I prepare for an internship").intent, "unknown");
+});
+
+test("explicit contact still matches", () => {
+  assert.equal(routeQuery("get in touch").intent, "contact");
+  assert.equal(routeQuery("looking for internship").intent, "contact");
+  assert.equal(routeQuery("hire me").intent, "contact");
+});

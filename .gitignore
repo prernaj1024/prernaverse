@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +40,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# master media (recorded takes / source GLB) — keep docs and dict
+assets-src/voice/*.wav
+assets-src/voice/*.TextGrid
+assets-src/model/*.glb
+assets-src/model/*.gltf
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Local model backups
+*.glb.bak

@@ -1,0 +1,13 @@
+{
+  "format": "webp-sequence",
+  "fps": 12,
+  "states": {
+    "idle": { "loop": true, "frames": ["prerna avatar 1 idle.jfif"] },
+    "greeting": { "loop": false, "frames": ["prerna avatar 4 greet.jfif"] },
+    "blink": { "loop": false, "frames": ["prerna avatar 2 blink.jfif"] },
+    "wink": { "loop": false, "frames": ["prerna avatar 3 wink.jfif"] },
+    "listening": { "loop": true, "frames": ["prerna avatar 5 listening.jfif"] },
+    "thinking": { "loop": true, "frames": ["prerna avatar 6 thinking.jfif"] },
+    "speaking": { "loop": true, "frames": ["prerna avatar 7 speak.jfif"] }
+  }
+}

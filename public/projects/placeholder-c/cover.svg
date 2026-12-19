@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c2b2d"/>
+      <stop offset="55%" stop-color="#3d5a5b"/>
+      <stop offset="100%" stop-color="#d4a574"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <rect x="140" y="280" width="920" height="12" fill="#d4a574" opacity="0.5"/>
+  <rect x="140" y="420" width="640" height="12" fill="#e8efe9" opacity="0.35"/>
+  <rect x="140" y="560" width="780" height="12" fill="#d4a574" opacity="0.4"/>
+  <rect x="140" y="700" width="520" height="12" fill="#e8efe9" opacity="0.3"/>
+  <circle cx="920" cy="980" r="160" fill="#d4a574" opacity="0.35"/>
+  <text x="600" y="980" text-anchor="middle" fill="#f7f1e8" font-family="Georgia, serif" font-size="64">Northline</text>
+  <text x="600" y="1060" text-anchor="middle" fill="#e8efe9" font-family="Arial, sans-serif" font-size="26" letter-spacing="4">COMING SOON</text>
+</svg>

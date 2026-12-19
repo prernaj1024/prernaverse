@@ -1,0 +1,19 @@
+{
+  "id": "a1-hello",
+  "duration": 3.788,
+  "visemes": [
+    { "t": 0, "viseme": "viseme_aa" },
+    { "t": 0.47, "viseme": "viseme_E" },
+    { "t": 0.95, "viseme": "viseme_I" },
+    { "t": 1.42, "viseme": "viseme_O" },
+    { "t": 1.89, "viseme": "viseme_U" },
+    { "t": 2.37, "viseme": "viseme_PP" },
+    { "t": 2.84, "viseme": "viseme_aa" },
+    { "t": 3.31, "viseme": "viseme_E" },
+    { "t": 3.72, "viseme": "viseme_sil" }
+  ],
+  "sentences": [
+    { "t": 0, "end": 1.89, "text": "Hi, I'm Prerna." },
+    { "t": 1.89, "end": 3.788, "text": "Welcome to PRERNAVERSE." }
+  ]
+}

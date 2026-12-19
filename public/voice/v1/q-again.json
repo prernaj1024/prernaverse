@@ -1,0 +1,25 @@
+{
+  "id": "q-again",
+  "duration": 2.2,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 1.1,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 2.1500000000000004,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 2.2,
+      "text": "Hello again."
+    }
+  ]
+}

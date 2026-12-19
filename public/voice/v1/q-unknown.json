@@ -1,0 +1,78 @@
+{
+  "id": "q-unknown",
+  "duration": 4.441,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.317,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.634,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 0.952,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.269,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.586,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 1.903,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.22,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 2.538,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 2.855,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 3.172,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 3.489,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 3.807,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 4.124,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 4.391,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 2.22,
+      "text": "I don't have a recorded answer for that."
+    },
+    {
+      "t": 2.22,
+      "end": 4.441,
+      "text": "Try one of the questions below."
+    }
+  ]
+}

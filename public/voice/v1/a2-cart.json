@@ -1,0 +1,65 @@
+{
+  "id": "a2-cart",
+  "duration": 3.474,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.29,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.579,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 0.869,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.158,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.448,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 1.737,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.027,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 2.316,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 2.606,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 2.895,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 3.185,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 3.424,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 3.474,
+      "text": "Then you add items to the cart and carry on toward checkout."
+    }
+  ]
+}

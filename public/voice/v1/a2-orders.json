@@ -1,0 +1,77 @@
+{
+  "id": "a2-orders",
+  "duration": 5.068,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.338,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.676,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 1.014,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.351,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.689,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 2.027,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.365,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 2.703,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 3.041,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 3.379,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 3.717,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 4.054,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 4.392,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 4.73,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 5.018,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 5.068,
+      "text": "Behind the shop, there is an orders desk to track and fulfil customer jewellery orders."
+    }
+  ]
+}

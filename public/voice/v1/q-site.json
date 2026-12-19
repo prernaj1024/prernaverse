@@ -1,0 +1,110 @@
+{
+  "id": "q-site",
+  "duration": 8.36,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.37999999999999995,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.7599999999999999,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 1.14,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.5199999999999998,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.8999999999999997,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 2.28,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.6599999999999997,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 3.0399999999999996,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 3.4199999999999995,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 3.7999999999999994,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 4.18,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 4.56,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 4.9399999999999995,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 5.319999999999999,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 5.699999999999999,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 6.079999999999999,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 6.459999999999999,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 6.839999999999999,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 7.219999999999999,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 7.599999999999999,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 7.979999999999999,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 8.309999999999999,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 4.18,
+      "text": "This site is one Next.js page."
+    },
+    {
+      "t": 4.18,
+      "end": 8.36,
+      "text": "The 3D stage runs in your browser, and my voice is recorded, not generated."
+    }
+  ]
+}

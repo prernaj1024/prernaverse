@@ -1,0 +1,85 @@
+{
+  "id": "a4-contact",
+  "duration": 5.251,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.309,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.618,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 0.927,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.236,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.544,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 1.853,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.162,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 2.471,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 2.78,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 3.089,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 3.398,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 3.707,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 4.015,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 4.324,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 4.633,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 4.942,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 5.201,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 5.251,
+      "text": "If you'd like to talk about an internship or a project, the contact section is just below."
+    }
+  ]
+}

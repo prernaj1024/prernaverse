@@ -1,0 +1,45 @@
+{
+  "id": "a2-browse",
+  "duration": 2.691,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.384,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.769,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 1.153,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.538,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.922,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 2.307,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.641,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 2.691,
+      "text": "You start by browsing the product catalogue."
+    }
+  ]
+}
