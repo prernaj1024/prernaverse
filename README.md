@@ -4,6 +4,8 @@ An interactive portfolio where a 3D presenter, Prerna, answers questions and wal
 
 I'm a software development intern. This site is built to show full-stack web work, not just describe it.
 
+**Live demo: [prernaverse.vercel.app](https://prernaverse.vercel.app)**
+
 ![PRERNAVERSE home screen with the 3D presenter and the Ask Prerna panel](docs/screenshot.png)
 
 ## What it does
@@ -93,4 +95,4 @@ public/         3D model, recorded voice lines, project images
 
 ## Status
 
-The public repo is the source code only. Deploy with your own keys and the rate limits enabled.
+The live demo runs on Vercel with recorded answers. Live Gemini and ElevenLabs voice and the contact email need API keys, so they are off on the demo until keys are added. To run your own copy, deploy with your own keys and keep the rate limits enabled.
