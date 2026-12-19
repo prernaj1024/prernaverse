@@ -31,6 +31,7 @@ I'm a software development intern. This site is built to show full-stack web wor
 
 - **Intent routing.** A small scored matcher normalises spelling, including US and British variants like "analyze" and "analyse", and picks a recorded response. It has unit tests.
 - **Abuse protection.** Both API routes are rate limited per visitor and site-wide, so a public deployment can't drain the Gemini or ElevenLabs free quota. The limits are configurable, and blocked requests never reach the paid services.
+- **Request guards.** Both POST routes accept only same-site requests, cap body size, and keep provider error text in the server log. The contact form also has a hidden honeypot field and a minimum fill time, and the Gemini key is sent in a header rather than the URL.
 - **Graceful degradation.** Missing keys, exhausted quota or no WebGL each fall back to a working experience instead of an error.
 - **Input validation.** The server checks length and format on both API routes before doing any work.
 - **Tests.** End-to-end tests cover the homepage, navigation, the assistant, the project presentation and a short mobile viewport.
@@ -74,6 +75,7 @@ Rate limits can be adjusted with the variables listed in `.env.example`. Never c
 | `npm run lint` | ESLint |
 | `npm run test:dialogue` | Unit tests for intent routing |
 | `npm run test:rate-limit` | Unit tests for the rate limiter |
+| `npm run test:request-guard` | Unit tests for origin, size and bot checks |
 | `npm run test:e2e` | Playwright end-to-end tests |
 | `npm run validate:dialogue` | Check dialogue lines for duplicates, empty text and the digit policy |
 

@@ -8,11 +8,16 @@ import {
   envLimit,
   rateLimitedResponse,
 } from "@/lib/rate-limit";
+import { bodyTooLarge, isSameOrigin, looksAutomated } from "@/lib/request-guard";
 
 type ContactBody = {
   name?: string;
   email?: string;
   message?: string;
+  /** Hidden field real visitors never see; bots tend to fill it in. */
+  website?: string;
+  /** Milliseconds between the form appearing and being submitted. */
+  elapsedMs?: number;
 };
 
 function jsonError(status: number, code: string, message: string) {
@@ -31,11 +36,23 @@ export async function POST(request: Request) {
     return jsonError(503, "not_configured", "Contact email is not configured yet.");
   }
 
+  if (!isSameOrigin(request)) {
+    return jsonError(403, "forbidden", "Request not allowed.");
+  }
+  if (bodyTooLarge(request, 4096)) {
+    return jsonError(413, "invalid_message", "Request is too large.");
+  }
+
   let body: ContactBody;
   try {
     body = (await request.json()) as ContactBody;
   } catch {
     return jsonError(400, "invalid_json", "Expected JSON body.");
+  }
+
+  // Bots get a normal-looking success so they learn nothing, but no email is sent.
+  if (looksAutomated({ honeypot: body.website, elapsedMs: body.elapsedMs })) {
+    return NextResponse.json({ ok: true });
   }
 
   const name = body.name?.trim() ?? "";
@@ -76,7 +93,7 @@ export async function POST(request: Request) {
 
   if (error) {
     console.error("[prerna.contact] resend failed", error);
-    return jsonError(502, "upstream", error.message || "Failed to send email.");
+    return jsonError(502, "upstream", "Could not send your message right now. Please try again later.");
   }
 
   return NextResponse.json({ ok: true });

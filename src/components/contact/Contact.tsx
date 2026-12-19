@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { contactCopy, navLinks } from "@/content/site";
 import { ContactToast } from "@/components/contact/ContactToast";
 import { TextArea, TextField } from "@/components/ui/fields";
@@ -17,6 +17,11 @@ export function Contact() {
   const [toastOpen, setToastOpen] = useState(false);
 
   const dismissToast = useCallback(() => setToastOpen(false), []);
+  const shownAt = useRef(0);
+
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
 
   function celebrateWithCharacter() {
     dispatch({ type: "greet" });
@@ -42,6 +47,8 @@ export function Contact() {
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
+    const website = String(data.get("website") ?? "");
+    const elapsedMs = Date.now() - shownAt.current;
 
     setSending(true);
     setSent(false);
@@ -51,7 +58,7 @@ export function Contact() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, website, elapsedMs }),
       });
       const payload = (await response.json().catch(() => null)) as
         | { ok?: boolean; message?: string }
@@ -95,6 +102,18 @@ export function Contact() {
         </div>
         <form onSubmit={onSubmit}>
           <div className="grid gap-5">
+            {/* Honeypot: off-screen and skipped by keyboard and screen readers; bots fill it. */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+              <label htmlFor="contact-website">Leave this field empty</label>
+              <input
+                id="contact-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                defaultValue=""
+              />
+            </div>
             <TextField id="contact-name" name="name" label={contactCopy.name} autoComplete="name" required maxLength={80} />
             <TextField
               id="contact-email"

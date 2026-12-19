@@ -9,6 +9,7 @@ import {
   envLimit,
   rateLimitedResponse,
 } from "@/lib/rate-limit";
+import { bodyTooLarge, isSameOrigin } from "@/lib/request-guard";
 
 type LiveBody = {
   query?: string;
@@ -36,12 +37,13 @@ function extractText(data: GeminiResponse) {
 }
 
 async function generateReply(query: string, apiKey: string, model: string) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  // Key goes in a header, not the URL, so it can't leak through logs or error text.
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const system = `${LIVE_SYSTEM_PROMPT}${buildLiveKnowledge()}`;
 
   const response = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: system }] },
       contents: [{ role: "user", parts: [{ text: query }] }],
@@ -154,6 +156,13 @@ export async function POST(request: Request) {
     );
   }
 
+  if (!isSameOrigin(request)) {
+    return jsonError(403, "forbidden", "Request not allowed.");
+  }
+  if (bodyTooLarge(request, 4096)) {
+    return jsonError(413, "bad_request", "Request is too large.");
+  }
+
   let body: LiveBody;
   try {
     body = (await request.json()) as LiveBody;
@@ -195,12 +204,14 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     const err = error as Error & { code?: string; status?: number };
-    return jsonError(
-      err.status ?? 502,
-      err.code ?? "upstream",
+    console.error("[prerna.live-voice] failed", err.code ?? "upstream", err.message);
+    // Provider error text stays in the server log; visitors only get safe, fixed messages.
+    const message =
       err.code === "quota"
         ? "Live voice resting until free quota resets. Recorded answers still work."
-        : err.message || "Live voice failed.",
-    );
+        : err.code === "voice_plan"
+          ? "The live voice is not available on the current plan. Recorded answers still work."
+          : "Live voice missed that. Recorded answers still work.";
+    return jsonError(err.status ?? 502, err.code ?? "upstream", message);
   }
 }
