@@ -45,13 +45,9 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The 3D presenter can take a few seconds to load the first time.
+Open [http://localhost:3001](http://localhost:3001). The 3D presenter can take a few seconds to load the first time.
 
-To use another port:
-
-```bash
-npm run dev -- -p 3001
-```
+The port is set in the `dev` and `start` scripts in `package.json`.
 
 ### Optional: live voice and contact email
 

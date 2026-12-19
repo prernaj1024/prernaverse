@@ -16,7 +16,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { open: "never", outputFolder: path.join(artifactRoot, "html-report") }]],
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: "http://localhost:3001",
     navigationTimeout: 60_000,
     actionTimeout: 15_000,
     // Stop Framer Motion float/tilt so hit targets stay stable for actions.
@@ -39,7 +39,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run dev",
-    url: "http://localhost:3000",
+    url: "http://localhost:3001",
     reuseExistingServer: true,
     timeout: 120_000,
   },
