@@ -55,3 +55,6 @@ assets-src/model/*.gltf
 
 # Local model backups
 *.glb.bak
+.vercel
+.env*
+!.env.example
