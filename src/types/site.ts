@@ -33,7 +33,6 @@ export type Project = {
   presentChips?: readonly string[];
   /** When false, cover shows in gallery but is not presentable yet. */
   presentable?: boolean;
-  upcoming?: boolean;
 };
 
 export type Principle = {

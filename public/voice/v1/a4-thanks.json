@@ -1,32 +1,32 @@
 {
   "id": "a4-thanks",
-  "duration": 2.2,
+  "duration": 1.306,
   "visemes": [
     {
       "t": 0,
       "viseme": "viseme_aa"
     },
     {
-      "t": 0.55,
+      "t": 0.327,
       "viseme": "viseme_E"
     },
     {
-      "t": 1.1,
+      "t": 0.653,
       "viseme": "viseme_I"
     },
     {
-      "t": 1.6500000000000001,
+      "t": 0.98,
       "viseme": "viseme_O"
     },
     {
-      "t": 2.1500000000000004,
+      "t": 1.263,
       "viseme": "viseme_sil"
     }
   ],
   "sentences": [
     {
       "t": 0,
-      "end": 2.2,
+      "end": 1.306,
       "text": "Thanks for stopping by."
     }
   ]

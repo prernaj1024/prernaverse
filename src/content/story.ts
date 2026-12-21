@@ -22,7 +22,6 @@ export const storyBeats: readonly StoryBeat[] = [
   { lineId: "a3-learn", station: "about" },
   { lineId: "a3-ai", station: "about" },
   { lineId: "a3-numbers", station: "about" },
-  { lineId: "a4-next", station: "contact" },
   { lineId: "a4-contact", station: "contact" },
   { lineId: "a4-thanks", station: "contact" },
 ];

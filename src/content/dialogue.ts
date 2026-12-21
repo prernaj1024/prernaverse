@@ -193,12 +193,6 @@ export const dialogueLines = [
     station: "about",
   },
   {
-    id: "a4-next",
-    spoken: "Two project slots are still open. They'll fill as I build.",
-    caption: "Two project slots are still open. They'll fill as I build.",
-    station: "contact",
-  },
-  {
     id: "a4-contact",
     spoken: "If you'd like to talk about an internship or a project, the contact section is just below.",
     caption: "If you'd like to talk about an internship or a project, the contact section is just below.",

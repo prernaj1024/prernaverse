@@ -212,32 +212,6 @@ export const projects: readonly Project[] = [
       },
     ],
   },
-  {
-    id: "northline",
-    index: "03",
-    title: "Northline",
-    role: "Upcoming build",
-    overview: "Cover placeholder — full walkthrough arrives with the next project drop.",
-    features: [],
-    stack: [],
-    cover: "/projects/placeholder-c/cover.svg",
-    presentable: false,
-    upcoming: true,
-    panels: [],
-  },
-  {
-    id: "lattice",
-    index: "04",
-    title: "Lattice",
-    role: "Upcoming build",
-    overview: "Cover placeholder — full walkthrough arrives with the next project drop.",
-    features: [],
-    stack: [],
-    cover: "/projects/placeholder-d/cover.svg",
-    presentable: false,
-    upcoming: true,
-    panels: [],
-  },
 ];
 
 export const projectById = Object.fromEntries(projects.map((project) => [project.id, project])) as Record<
@@ -249,7 +223,7 @@ export const workCopy = {
   eyebrow: "Projects",
   title: "Selected work",
   intro:
-    "Pick a cover. Aakruti and Aakruti Attendance are ready to present — more builds join as their demos land.",
+    "Pick a cover, and she'll present it. Each project has a live demo you can try.",
 } as const;
 
 export const aboutCopy = {

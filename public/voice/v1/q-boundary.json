@@ -1,80 +1,80 @@
 {
   "id": "q-boundary",
-  "duration": 6.08,
+  "duration": 4.127,
   "visemes": [
     {
       "t": 0,
       "viseme": "viseme_aa"
     },
     {
-      "t": 0.38,
+      "t": 0.258,
       "viseme": "viseme_E"
     },
     {
-      "t": 0.76,
+      "t": 0.516,
       "viseme": "viseme_I"
     },
     {
-      "t": 1.1400000000000001,
+      "t": 0.774,
       "viseme": "viseme_O"
     },
     {
-      "t": 1.52,
+      "t": 1.032,
       "viseme": "viseme_U"
     },
     {
-      "t": 1.9,
+      "t": 1.29,
       "viseme": "viseme_PP"
     },
     {
-      "t": 2.2800000000000002,
+      "t": 1.548,
       "viseme": "viseme_aa"
     },
     {
-      "t": 2.66,
+      "t": 1.806,
       "viseme": "viseme_E"
     },
     {
-      "t": 3.04,
+      "t": 2.063,
       "viseme": "viseme_I"
     },
     {
-      "t": 3.42,
+      "t": 2.321,
       "viseme": "viseme_O"
     },
     {
-      "t": 3.8,
+      "t": 2.579,
       "viseme": "viseme_U"
     },
     {
-      "t": 4.18,
+      "t": 2.837,
       "viseme": "viseme_PP"
     },
     {
-      "t": 4.5600000000000005,
+      "t": 3.095,
       "viseme": "viseme_aa"
     },
     {
-      "t": 4.94,
+      "t": 3.353,
       "viseme": "viseme_E"
     },
     {
-      "t": 5.32,
+      "t": 3.611,
       "viseme": "viseme_I"
     },
     {
-      "t": 5.7,
+      "t": 3.869,
       "viseme": "viseme_O"
     },
     {
-      "t": 6.03,
+      "t": 4.084,
       "viseme": "viseme_sil"
     }
   ],
   "sentences": [
     {
       "t": 0,
-      "end": 6.08,
+      "end": 4.127,
       "text": "That isn't something I've put on this site, and I'd rather leave it out than guess."
     }
   ]

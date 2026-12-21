@@ -39,7 +39,6 @@ Record each line as `assets-src/voice/<id>.wav`.
 | a3-learn | I learn by building. If I can't walk you through a project, it doesn't go on this site. |
 | a3-ai | I use A I tools where they actually help: drafting, checking, and taking the repetitive steps out of a workflow. |
 | a3-numbers | And if I haven't measured something, you won't see a number for it here. |
-| a4-next | Two project slots are still open. They'll fill as I build. |
 | a4-contact | If you'd like to talk about an internship or a project, the contact section is just below. |
 | a4-thanks | Thanks for stopping by. |
 | q-again | Hello again. |

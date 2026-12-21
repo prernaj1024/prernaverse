@@ -15,7 +15,6 @@ export function buildLiveKnowledge() {
           project.demoUrl ? ` Demo: ${project.demoUrl}` : ""
         }${project.repoUrl ? ` Code: ${project.repoUrl}` : ""}`,
     ),
-    "Other listed projects are upcoming placeholders, not ready to present.",
   ]
     .filter(Boolean)
     .join("\n");
