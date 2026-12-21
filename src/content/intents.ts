@@ -24,6 +24,9 @@ export type IntentId =
   | "how-you-learn"
   | "analyse"
   | "site-build"
+  | "resume"
+  | "github"
+  | "linkedin"
   | "contact"
   | "boundary"
   | "unknown";
@@ -280,6 +283,27 @@ export const intents: readonly IntentDef[] = [
     phrases: ["how is this site built", "what is this site", "next js", "three js", "3d stage", "is this live"],
     keywords: ["site", "next", "three", "3d", "built", "browser"],
     chips: ["Who are you?", "What is Aakruti?", "Get in touch"],
+  },
+  {
+    id: "resume",
+    lines: ["a4-resume"],
+    phrases: ["resume", "cv", "curriculum vitae", "your resume", "download resume"],
+    keywords: ["resume"],
+    chips: ["Your GitHub?", "Your LinkedIn?", "Show me projects"],
+  },
+  {
+    id: "github",
+    lines: ["a4-github"],
+    phrases: ["github", "git hub", "your code", "source code", "show me your code", "repository", "repo"],
+    keywords: ["github", "repository", "repo"],
+    chips: ["Your resume?", "Your LinkedIn?", "Show me the attendance app"],
+  },
+  {
+    id: "linkedin",
+    lines: ["a4-linkedin"],
+    phrases: ["linkedin", "linked in", "your linkedin"],
+    keywords: ["linkedin"],
+    chips: ["Your resume?", "Your GitHub?", "Get in touch"],
   },
   {
     id: "contact",

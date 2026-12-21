@@ -40,6 +40,9 @@ Record each line as `assets-src/voice/<id>.wav`.
 | a3-ai | I plan with ChatGPT and build with Cursor, and I check what they produce before it goes on this site. |
 | a3-numbers | And if I haven't measured something, you won't see a number for it here. |
 | a4-contact | If you'd like to talk about an internship or a project, the contact section is just below. |
+| a4-resume | My resume is in the contact section. Tap the Resume button to open it. |
+| a4-github | My GitHub is linked in the contact section. The attendance app also has a View code button in its presentation. |
+| a4-linkedin | You'll find my LinkedIn in the contact section. Tap the LinkedIn button to open it. |
 | a4-thanks | Thanks for stopping by. |
 | q-again | Hello again. |
 | q-site | This site is one Next J S page. The 3D stage runs in your browser, and my voice is recorded, not generated. |

@@ -201,6 +201,26 @@ export const dialogueLines = [
     station: "contact",
   },
   {
+    id: "a4-resume",
+    spoken: "My resume is in the contact section. Tap the Resume button to open it.",
+    caption: "My resume is in the contact section. Tap the Resume button to open it.",
+    station: "contact",
+  },
+  {
+    id: "a4-github",
+    spoken:
+      "My GitHub is linked in the contact section. The attendance app also has a View code button in its presentation.",
+    caption:
+      "My GitHub is linked in the contact section. The attendance app also has a View code button in its presentation.",
+    station: "contact",
+  },
+  {
+    id: "a4-linkedin",
+    spoken: "You'll find my LinkedIn in the contact section. Tap the LinkedIn button to open it.",
+    caption: "You'll find my LinkedIn in the contact section. Tap the LinkedIn button to open it.",
+    station: "contact",
+  },
+  {
     id: "a4-thanks",
     spoken: "Thanks for stopping by.",
     caption: "Thanks for stopping by.",

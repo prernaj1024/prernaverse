@@ -129,6 +129,15 @@ test("internship advice goes unknown for live voice", () => {
   assert.equal(routeQuery("how can I prepare for an internship").intent, "unknown");
 });
 
+test("resume, github and linkedin questions", () => {
+  assert.deepEqual([...routeQuery("can I see your resume").lineIds], ["a4-resume"]);
+  assert.equal(routeQuery("send me your cv").intent, "resume");
+  assert.deepEqual([...routeQuery("what is your github").lineIds], ["a4-github"]);
+  assert.equal(routeQuery("show me your code").intent, "github");
+  assert.deepEqual([...routeQuery("share your linkedin").lineIds], ["a4-linkedin"]);
+  assert.equal(routeQuery("qr code").intent, "attendance-checkin");
+});
+
 test("explicit contact still matches", () => {
   assert.equal(routeQuery("get in touch").intent, "contact");
   assert.equal(routeQuery("looking for internship").intent, "contact");
