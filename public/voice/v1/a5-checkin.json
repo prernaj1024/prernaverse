@@ -1,141 +1,141 @@
 {
   "id": "a5-checkin",
-  "duration": 11.4,
+  "duration": 9.482,
   "visemes": [
     {
       "t": 0,
       "viseme": "viseme_aa"
     },
     {
-      "t": 0.38,
+      "t": 0.316,
       "viseme": "viseme_E"
     },
     {
-      "t": 0.76,
+      "t": 0.632,
       "viseme": "viseme_I"
     },
     {
-      "t": 1.1400000000000001,
+      "t": 0.948,
       "viseme": "viseme_O"
     },
     {
-      "t": 1.52,
+      "t": 1.264,
       "viseme": "viseme_U"
     },
     {
-      "t": 1.9,
+      "t": 1.58,
       "viseme": "viseme_PP"
     },
     {
-      "t": 2.2800000000000002,
+      "t": 1.896,
       "viseme": "viseme_aa"
     },
     {
-      "t": 2.66,
+      "t": 2.212,
       "viseme": "viseme_E"
     },
     {
-      "t": 3.04,
+      "t": 2.529,
       "viseme": "viseme_I"
     },
     {
-      "t": 3.42,
+      "t": 2.845,
       "viseme": "viseme_O"
     },
     {
-      "t": 3.8,
+      "t": 3.161,
       "viseme": "viseme_U"
     },
     {
-      "t": 4.18,
+      "t": 3.477,
       "viseme": "viseme_PP"
     },
     {
-      "t": 4.5600000000000005,
+      "t": 3.793,
       "viseme": "viseme_aa"
     },
     {
-      "t": 4.94,
+      "t": 4.109,
       "viseme": "viseme_E"
     },
     {
-      "t": 5.32,
+      "t": 4.425,
       "viseme": "viseme_I"
     },
     {
-      "t": 5.7,
+      "t": 4.741,
       "viseme": "viseme_O"
     },
     {
-      "t": 6.08,
+      "t": 5.057,
       "viseme": "viseme_U"
     },
     {
-      "t": 6.46,
+      "t": 5.373,
       "viseme": "viseme_PP"
     },
     {
-      "t": 6.84,
+      "t": 5.689,
       "viseme": "viseme_aa"
     },
     {
-      "t": 7.22,
+      "t": 6.005,
       "viseme": "viseme_E"
     },
     {
-      "t": 7.6,
+      "t": 6.321,
       "viseme": "viseme_I"
     },
     {
-      "t": 7.98,
+      "t": 6.637,
       "viseme": "viseme_O"
     },
     {
-      "t": 8.36,
+      "t": 6.953,
       "viseme": "viseme_U"
     },
     {
-      "t": 8.74,
+      "t": 7.27,
       "viseme": "viseme_PP"
     },
     {
-      "t": 9.120000000000001,
+      "t": 7.586,
       "viseme": "viseme_aa"
     },
     {
-      "t": 9.5,
+      "t": 7.902,
       "viseme": "viseme_E"
     },
     {
-      "t": 9.88,
+      "t": 8.218,
       "viseme": "viseme_I"
     },
     {
-      "t": 10.26,
+      "t": 8.534,
       "viseme": "viseme_O"
     },
     {
-      "t": 10.64,
+      "t": 8.85,
       "viseme": "viseme_U"
     },
     {
-      "t": 11.02,
+      "t": 9.166,
       "viseme": "viseme_PP"
     },
     {
-      "t": 11.35,
+      "t": 9.44,
       "viseme": "viseme_sil"
     }
   ],
   "sentences": [
     {
       "t": 0,
-      "end": 5.7,
+      "end": 4.741,
       "text": "Staff check in by scanning a QR code at the entrance."
     },
     {
-      "t": 5.7,
-      "end": 11.4,
+      "t": 4.741,
+      "end": 9.482,
       "text": "The app also checks their location and their registered phone, so nobody can check in for someone else."
     }
   ]

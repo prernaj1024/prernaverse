@@ -1,101 +1,101 @@
 {
   "id": "a5-leave",
-  "duration": 7.6,
+  "duration": 7.549,
   "visemes": [
     {
       "t": 0,
       "viseme": "viseme_aa"
     },
     {
-      "t": 0.38,
+      "t": 0.377,
       "viseme": "viseme_E"
     },
     {
-      "t": 0.76,
+      "t": 0.755,
       "viseme": "viseme_I"
     },
     {
-      "t": 1.1400000000000001,
+      "t": 1.132,
       "viseme": "viseme_O"
     },
     {
-      "t": 1.52,
+      "t": 1.51,
       "viseme": "viseme_U"
     },
     {
-      "t": 1.9,
+      "t": 1.887,
       "viseme": "viseme_PP"
     },
     {
-      "t": 2.2800000000000002,
+      "t": 2.265,
       "viseme": "viseme_aa"
     },
     {
-      "t": 2.66,
+      "t": 2.642,
       "viseme": "viseme_E"
     },
     {
-      "t": 3.04,
+      "t": 3.02,
       "viseme": "viseme_I"
     },
     {
-      "t": 3.42,
+      "t": 3.397,
       "viseme": "viseme_O"
     },
     {
-      "t": 3.8,
+      "t": 3.775,
       "viseme": "viseme_U"
     },
     {
-      "t": 4.18,
+      "t": 4.152,
       "viseme": "viseme_PP"
     },
     {
-      "t": 4.5600000000000005,
+      "t": 4.529,
       "viseme": "viseme_aa"
     },
     {
-      "t": 4.94,
+      "t": 4.907,
       "viseme": "viseme_E"
     },
     {
-      "t": 5.32,
+      "t": 5.284,
       "viseme": "viseme_I"
     },
     {
-      "t": 5.7,
+      "t": 5.662,
       "viseme": "viseme_O"
     },
     {
-      "t": 6.08,
+      "t": 6.039,
       "viseme": "viseme_U"
     },
     {
-      "t": 6.46,
+      "t": 6.417,
       "viseme": "viseme_PP"
     },
     {
-      "t": 6.84,
+      "t": 6.794,
       "viseme": "viseme_aa"
     },
     {
-      "t": 7.22,
+      "t": 7.172,
       "viseme": "viseme_E"
     },
     {
-      "t": 7.55,
+      "t": 7.499,
       "viseme": "viseme_sil"
     }
   ],
   "sentences": [
     {
       "t": 0,
-      "end": 3.8,
+      "end": 3.775,
       "text": "Staff apply for leave from their phone."
     },
     {
-      "t": 3.8,
-      "end": 7.6,
+      "t": 3.775,
+      "end": 7.549,
       "text": "The admin approves or rejects it, and days beyond the balance become unpaid."
     }
   ]

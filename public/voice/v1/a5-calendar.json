@@ -1,88 +1,88 @@
 {
   "id": "a5-calendar",
-  "duration": 6.84,
+  "duration": 5.956,
   "visemes": [
     {
       "t": 0,
       "viseme": "viseme_aa"
     },
     {
-      "t": 0.38,
+      "t": 0.331,
       "viseme": "viseme_E"
     },
     {
-      "t": 0.76,
+      "t": 0.662,
       "viseme": "viseme_I"
     },
     {
-      "t": 1.1400000000000001,
+      "t": 0.993,
       "viseme": "viseme_O"
     },
     {
-      "t": 1.52,
+      "t": 1.324,
       "viseme": "viseme_U"
     },
     {
-      "t": 1.9,
+      "t": 1.654,
       "viseme": "viseme_PP"
     },
     {
-      "t": 2.2800000000000002,
+      "t": 1.985,
       "viseme": "viseme_aa"
     },
     {
-      "t": 2.66,
+      "t": 2.316,
       "viseme": "viseme_E"
     },
     {
-      "t": 3.04,
+      "t": 2.647,
       "viseme": "viseme_I"
     },
     {
-      "t": 3.42,
+      "t": 2.978,
       "viseme": "viseme_O"
     },
     {
-      "t": 3.8,
+      "t": 3.309,
       "viseme": "viseme_U"
     },
     {
-      "t": 4.18,
+      "t": 3.64,
       "viseme": "viseme_PP"
     },
     {
-      "t": 4.5600000000000005,
+      "t": 3.971,
       "viseme": "viseme_aa"
     },
     {
-      "t": 4.94,
+      "t": 4.302,
       "viseme": "viseme_E"
     },
     {
-      "t": 5.32,
+      "t": 4.632,
       "viseme": "viseme_I"
     },
     {
-      "t": 5.7,
+      "t": 4.963,
       "viseme": "viseme_O"
     },
     {
-      "t": 6.08,
+      "t": 5.294,
       "viseme": "viseme_U"
     },
     {
-      "t": 6.46,
+      "t": 5.625,
       "viseme": "viseme_PP"
     },
     {
-      "t": 6.79,
+      "t": 5.912,
       "viseme": "viseme_sil"
     }
   ],
   "sentences": [
     {
       "t": 0,
-      "end": 6.84,
+      "end": 5.956,
       "text": "The admin gets a calendar of everyone's attendance, and can fix a day or approve a correction request."
     }
   ]

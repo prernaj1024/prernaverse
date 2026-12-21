@@ -1,125 +1,125 @@
 {
   "id": "a5-salary",
-  "duration": 9.88,
+  "duration": 7.628,
   "visemes": [
     {
       "t": 0,
       "viseme": "viseme_aa"
     },
     {
-      "t": 0.38,
+      "t": 0.293,
       "viseme": "viseme_E"
     },
     {
-      "t": 0.76,
+      "t": 0.587,
       "viseme": "viseme_I"
     },
     {
-      "t": 1.1400000000000001,
+      "t": 0.88,
       "viseme": "viseme_O"
     },
     {
-      "t": 1.52,
+      "t": 1.174,
       "viseme": "viseme_U"
     },
     {
-      "t": 1.9,
+      "t": 1.467,
       "viseme": "viseme_PP"
     },
     {
-      "t": 2.2800000000000002,
+      "t": 1.76,
       "viseme": "viseme_aa"
     },
     {
-      "t": 2.66,
+      "t": 2.054,
       "viseme": "viseme_E"
     },
     {
-      "t": 3.04,
+      "t": 2.347,
       "viseme": "viseme_I"
     },
     {
-      "t": 3.42,
+      "t": 2.64,
       "viseme": "viseme_O"
     },
     {
-      "t": 3.8,
+      "t": 2.934,
       "viseme": "viseme_U"
     },
     {
-      "t": 4.18,
+      "t": 3.227,
       "viseme": "viseme_PP"
     },
     {
-      "t": 4.5600000000000005,
+      "t": 3.521,
       "viseme": "viseme_aa"
     },
     {
-      "t": 4.94,
+      "t": 3.814,
       "viseme": "viseme_E"
     },
     {
-      "t": 5.32,
+      "t": 4.107,
       "viseme": "viseme_I"
     },
     {
-      "t": 5.7,
+      "t": 4.401,
       "viseme": "viseme_O"
     },
     {
-      "t": 6.08,
+      "t": 4.694,
       "viseme": "viseme_U"
     },
     {
-      "t": 6.46,
+      "t": 4.988,
       "viseme": "viseme_PP"
     },
     {
-      "t": 6.84,
+      "t": 5.281,
       "viseme": "viseme_aa"
     },
     {
-      "t": 7.22,
+      "t": 5.574,
       "viseme": "viseme_E"
     },
     {
-      "t": 7.6,
+      "t": 5.868,
       "viseme": "viseme_I"
     },
     {
-      "t": 7.98,
+      "t": 6.161,
       "viseme": "viseme_O"
     },
     {
-      "t": 8.36,
+      "t": 6.454,
       "viseme": "viseme_U"
     },
     {
-      "t": 8.74,
+      "t": 6.748,
       "viseme": "viseme_PP"
     },
     {
-      "t": 9.120000000000001,
+      "t": 7.041,
       "viseme": "viseme_aa"
     },
     {
-      "t": 9.5,
+      "t": 7.335,
       "viseme": "viseme_E"
     },
     {
-      "t": 9.83,
+      "t": 7.589,
       "viseme": "viseme_sil"
     }
   ],
   "sentences": [
     {
       "t": 0,
-      "end": 4.94,
+      "end": 3.814,
       "text": "At the end of the month, salary is worked out from attendance, with deductions and night-shift pay."
     },
     {
-      "t": 4.94,
-      "end": 9.88,
+      "t": 3.814,
+      "end": 7.628,
       "text": "The admin reviews it, then locks the month."
     }
   ]
