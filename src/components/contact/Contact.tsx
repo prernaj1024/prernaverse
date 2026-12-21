@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { contactCopy, navLinks } from "@/content/site";
+import { contactCopy, navLinks, profileLinks } from "@/content/site";
 import { ContactToast } from "@/components/contact/ContactToast";
 import { TextArea, TextField } from "@/components/ui/fields";
 import { Section } from "@/components/ui/Section";
@@ -99,6 +99,19 @@ export function Contact() {
           >
             {status}
           </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {profileLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="ui-chip px-3.5 py-2 text-[0.8rem]"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
         </div>
         <form onSubmit={onSubmit}>
           <div className="grid gap-5">
