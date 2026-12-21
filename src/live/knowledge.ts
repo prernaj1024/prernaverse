@@ -2,14 +2,17 @@ import { aboutCopy, projects, site } from "@/content/site";
 
 /** Compact grounding — shorter prompt = faster Gemini replies. */
 export function buildLiveKnowledge() {
-  const aakruti = projects.find((project) => project.id === "aakruti");
+  const ready = projects.filter((project) => project.presentable);
 
   return [
     `${site.name}: ${site.description}`,
     `About: ${aboutCopy.quote} ${aboutCopy.text}`,
-    aakruti
-      ? `Main project Aakruti (${aakruti.role}): ${aakruti.overview}${aakruti.demoUrl ? ` Demo: ${aakruti.demoUrl}` : ""}`
-      : "",
+    ...ready.map(
+      (project) =>
+        `Project ${project.title} (${project.role}): ${project.overview}${
+          project.features.length ? ` Features: ${project.features.join("; ")}.` : ""
+        }${project.demoUrl ? ` Demo: ${project.demoUrl}` : ""}`,
+    ),
     "Other listed projects are upcoming placeholders, not ready to present.",
   ]
     .filter(Boolean)

@@ -124,6 +124,27 @@ test.describe("PRERNAVERSE home", () => {
     await expect(page.locator("#presence")).toBeInViewport();
   });
 
+  test("opens Aakruti Attendance presentation with its own slides", async ({ page }) => {
+    await page.getByRole("link", { name: "Projects", exact: true }).first().click();
+    await page.getByRole("button", { name: "Open Aakruti Attendance presentation" }).click();
+
+    await expect(page.getByText("Live presentation")).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole("heading", { name: "Aakruti Attendance" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Open live demo" })).toHaveAttribute(
+      "href",
+      "https://aakruti2-attendance.vercel.app/",
+    );
+    await expect(page.getByRole("button", { name: "Show Dashboard" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Show Home" })).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Show Salary" }).click();
+    await expect(page.getByRole("button", { name: "Show Salary" })).toHaveAttribute("aria-current", "true");
+    await expect(page.getByRole("img", { name: "Aakruti Attendance — Salary" })).toBeVisible();
+
+    await page.getByRole("button", { name: "Back to projects" }).click();
+    await expect(page.getByRole("button", { name: "Open Aakruti Attendance presentation" })).toBeVisible();
+  });
+
   test("keeps presentation slides reachable on a short mobile viewport", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 667 });
     await page.getByRole("button", { name: "Open menu" }).click();

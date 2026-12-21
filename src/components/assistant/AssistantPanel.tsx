@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { intentById } from "@/content/intents";
 import { assistantCopy } from "@/content/site";
 import { useStageApi } from "@/components/stage/stage-context";
 import { routeQuery } from "@/dialogue/router";
@@ -73,6 +74,7 @@ export function AssistantPanel() {
   async function speakRecorded(note: string) {
     const result = routeQuery(note);
     const performance = performanceForIntent(result.intent);
+    const present = intentById[result.intent].present;
 
     setLiveNotice(null);
     if (result.intent === "projects") {
@@ -81,35 +83,17 @@ export function AssistantPanel() {
       const work = document.getElementById("work");
       if (work) work.scrollIntoView({ behavior: "smooth", block: "start" });
       else scrollToStation("work.intro");
-    } else if (
-      result.intent === "aakruti" ||
-      result.intent === "aakruti-browse" ||
-      result.intent === "aakruti-product" ||
-      result.intent === "aakruti-cart" ||
-      result.intent === "aakruti-stack"
-    ) {
-      dispatch({ type: "work-present", projectId: "aakruti" });
+    } else if (present) {
+      dispatch({ type: "work-present", projectId: present.projectId });
       document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      const station =
-        result.intent === "aakruti-browse"
-          ? "work.browse"
-          : result.intent === "aakruti-product"
-            ? "work.product"
-            : result.intent === "aakruti-cart"
-              ? "work.cart"
-              : "work.home";
-      dispatch({ type: "station", station, next: null, progress: 0 });
+      dispatch({ type: "station", station: present.station, next: null, progress: 0 });
     }
 
     dispatch({ type: "set-chips", chips: result.chips });
     setStatus(result.captions[0] ?? assistantCopy.idle);
     await playLines(result.lineIds, {
       move: performance.move,
-      expression:
-        result.intent === "aakruti" ||
-        result.intent.startsWith("aakruti-")
-          ? "Confident"
-          : performance.expression,
+      expression: present ? "Confident" : performance.expression,
     });
   }
 
@@ -175,7 +159,7 @@ export function AssistantPanel() {
       dispatch({ type: "station", station: "presence", next: null, progress: 0 });
       dispatch({
         type: "set-chips",
-        chips: ["Show me Aakruti", "Who are you?", "What do you do?"],
+        chips: ["Show me Aakruti", "Show me the attendance app", "Who are you?"],
       });
       scrollToStation("presence");
       setStatus(assistantCopy.idle);

@@ -37,6 +37,40 @@ test("aakruti plays presentation walkthrough", () => {
   );
 });
 
+test("attendance plays its walkthrough", () => {
+  const result = routeQuery("show me the attendance app");
+  assert.equal(result.intent, "attendance");
+  assert.deepEqual(
+    [...result.lineIds],
+    ["a5-attendance", "a5-checkin", "a5-calendar", "a5-leave", "a5-salary", "a5-hindi"],
+  );
+  assert.equal(routeQuery("tell me about aakruti attendance").intent, "attendance");
+  assert.equal(routeQuery("staff management").intent, "attendance");
+});
+
+test("aakruti alone still means the shop", () => {
+  assert.equal(routeQuery("show me aakruti").intent, "aakruti");
+  assert.equal(routeQuery("what is aakruti").intent, "aakruti");
+});
+
+test("attendance slide questions", () => {
+  assert.equal(routeQuery("how does check-in work").intent, "attendance-checkin");
+  assert.equal(routeQuery("qr code").intent, "attendance-checkin");
+  assert.equal(routeQuery("leave requests").intent, "attendance-leave");
+  assert.equal(routeQuery("how is salary worked out").intent, "attendance-salary");
+  assert.equal(routeQuery("payroll").intent, "attendance-salary");
+});
+
+test("salary about the app is not a bio probe, personal salary still is", () => {
+  assert.equal(routeQuery("how is salary worked out in the app").intent, "attendance-salary");
+  assert.equal(routeQuery("what is your salary").intent, "boundary");
+  assert.equal(routeQuery("how many users does your project have").intent, "boundary");
+});
+
+test("unrelated leave wording does not open the attendance app", () => {
+  assert.notEqual(routeQuery("can I leave a note").intent, "attendance-leave");
+});
+
 test("aakruti synonyms", () => {
   assert.equal(routeQuery("show me the shop").intent, "aakruti");
   assert.equal(routeQuery("ecommerce project").intent, "aakruti");

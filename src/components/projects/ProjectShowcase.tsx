@@ -10,8 +10,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useStageApi } from "@/components/stage/stage-context";
 import { projectById, projects, workCopy } from "@/content/site";
 import { cn } from "@/lib/cn";
-import type { StationId } from "@/stage/stations";
 import { useStageStore } from "@/stage/store";
+import type { ProjectPanel } from "@/types/site";
 import { scrollToStation } from "@/stage/useStationScroll";
 import { unlockAudio } from "@/voice/audio-engine";
 
@@ -59,15 +59,13 @@ export function ProjectShowcase() {
     dispatch({ type: "unlock-audio" });
     dispatch({ type: "set-audio", value: "on" });
     dispatch({ type: "work-present", projectId });
-    dispatch({
-      type: "set-chips",
-      chips: ["How does browsing work?", "Product page", "Cart and checkout", "Back to projects"],
-    });
+    dispatch({ type: "set-chips", chips: project.presentChips ?? ["Back to projects"] });
     document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    dispatch({ type: "station", station: "work.home", next: null, progress: 0 });
+    const first = project.panels[0];
+    if (first) dispatch({ type: "station", station: first.station, next: null, progress: 0 });
     // Each line carries its own Point gesture + station → slide advances with the audio.
     await api?.playLines(
-      ["a2-aakruti", "a2-browse", "a2-product", "a2-cart", "a2-assistant", "a2-orders"],
+      project.panels.map((panel) => panel.lineId),
       { expression: "Confident" },
     );
   }
@@ -79,31 +77,20 @@ export function ProjectShowcase() {
     dispatch({ type: "station", station: "presence", next: null, progress: 0 });
     dispatch({
       type: "set-chips",
-      chips: ["Show me Aakruti", "Who are you?", "What do you do?"],
+      chips: ["Show me Aakruti", "Show me the attendance app", "Who are you?"],
     });
     window.requestAnimationFrame(() => {
       scrollToStation("presence");
     });
   }
 
-  const SLIDE_LINES = {
-    "work.home": "a2-aakruti",
-    "work.browse": "a2-browse",
-    "work.product": "a2-product",
-    "work.cart": "a2-cart",
-    "work.assistant": "a2-assistant",
-    "work.orders": "a2-orders",
-  } as const;
-
-  async function seekSlide(stationId: string) {
-    const lineId = SLIDE_LINES[stationId as keyof typeof SLIDE_LINES];
-    if (!lineId) return;
+  async function seekSlide(panel: ProjectPanel) {
     api?.stop();
-    dispatch({ type: "station", station: stationId as StationId, next: null, progress: 0 });
+    dispatch({ type: "station", station: panel.station, next: null, progress: 0 });
     await unlockAudio();
     dispatch({ type: "unlock-audio" });
     dispatch({ type: "set-audio", value: "on" });
-    await api?.playLines([lineId], { expression: "Confident" });
+    await api?.playLines([panel.lineId], { expression: "Confident" });
   }
 
   if (workMode === "present" && selected && activePanel) {
@@ -215,7 +202,7 @@ export function ProjectShowcase() {
                   key={panel.id}
                   type="button"
                   onClick={() => {
-                    void seekSlide(panel.station);
+                    void seekSlide(panel);
                   }}
                   className={cn(
                     "relative h-12 w-24 shrink-0 overflow-hidden rounded-md border transition lg:h-16 lg:w-28",

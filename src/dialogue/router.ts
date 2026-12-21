@@ -17,16 +17,21 @@ function hasWord(query: string, word: string) {
   return new RegExp(`(?:^|\\s)${escaped}(?:$|\\s)`).test(` ${query} `);
 }
 
+function matchedPhrase(query: string, intentId: IntentId) {
+  for (const rawPhrase of intentById[intentId].phrases) {
+    const phrase = normaliseQuery(rawPhrase);
+    if (!phrase) continue;
+    if (query === phrase) return phrase;
+    if (phrase.includes(" ") && query.includes(phrase)) return phrase;
+    if (!phrase.includes(" ") && hasWord(query, phrase)) return phrase;
+  }
+  return null;
+}
+
 function scoreIntent(query: string, intentId: IntentId) {
   if (intentId === "boundary" || intentId === "unknown") return 0;
   const intent = intentById[intentId];
-  for (const rawPhrase of intent.phrases) {
-    const phrase = normaliseQuery(rawPhrase);
-    if (!phrase) continue;
-    if (query === phrase) return 100;
-    if (phrase.includes(" ") && query.includes(phrase)) return 100;
-    if (!phrase.includes(" ") && hasWord(query, phrase)) return 100;
-  }
+  if (matchedPhrase(query, intentId)) return 100;
 
   let score = 0;
   for (const rawKeyword of intent.keywords) {
@@ -52,7 +57,15 @@ export function routeQuery(raw: string): RouteResult {
     };
   }
 
-  if (BIO_PROBE.test(query)) {
+  // A project phrase that itself names the probed topic ("how is salary worked out") is about
+  // the work, not a personal question, so it skips the bio boundary.
+  const topicPhrase = intents.some((intent) => {
+    if (intent.id === "boundary" || intent.id === "unknown") return false;
+    const phrase = matchedPhrase(query, intent.id);
+    return phrase !== null && BIO_PROBE.test(phrase);
+  });
+
+  if (!topicPhrase && BIO_PROBE.test(query)) {
     const boundary = intentById.boundary;
     return {
       intent: "boundary",

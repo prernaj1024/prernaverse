@@ -1,0 +1,85 @@
+{
+  "id": "a5-hindi",
+  "duration": 6.46,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.38,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.76,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 1.1400000000000001,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.52,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.9,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 2.2800000000000002,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.66,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 3.04,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 3.42,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 3.8,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 4.18,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 4.5600000000000005,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 4.94,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 5.32,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 5.7,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 6.08,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 6.41,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 6.46,
+      "text": "The whole app works in English and Hindi, and every change is recorded in an activity log."
+    }
+  ]
+}

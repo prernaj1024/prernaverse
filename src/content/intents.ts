@@ -1,10 +1,15 @@
 import type { DialogueLineId } from "@/content/dialogue";
+import type { StationId } from "@/stage/stations";
 
 export type IntentId =
   | "greet"
   | "who"
   | "what-you-build"
   | "projects"
+  | "attendance"
+  | "attendance-checkin"
+  | "attendance-leave"
+  | "attendance-salary"
   | "aakruti"
   | "aakruti-browse"
   | "aakruti-product"
@@ -24,6 +29,8 @@ export type IntentDef = {
   phrases: readonly string[];
   keywords: readonly string[];
   chips: readonly string[];
+  /** Opens this project's presentation on the given slide. */
+  present?: { projectId: string; station: StationId };
 };
 
 export const intents: readonly IntentDef[] = [
@@ -70,7 +77,65 @@ export const intents: readonly IntentDef[] = [
       "selected work",
     ],
     keywords: ["projects", "portfolio"],
-    chips: ["Show me Aakruti", "Who are you?", "What do you do?"],
+    chips: ["Show me Aakruti", "Show me the attendance app", "Who are you?"],
+  },
+  // Attendance intents sit before Aakruti so "Aakruti Attendance" phrases win the tie.
+  {
+    id: "attendance",
+    lines: ["a5-attendance", "a5-checkin", "a5-calendar", "a5-leave", "a5-salary", "a5-hindi"],
+    phrases: [
+      "aakruti attendance",
+      "attendance app",
+      "attendance project",
+      "attendance system",
+      "show me the attendance app",
+      "staff app",
+      "staff management",
+    ],
+    keywords: ["attendance", "staff", "workshop", "hindi"],
+    chips: ["How does check-in work?", "Leave requests", "How is salary worked out?", "Back to projects"],
+    present: { projectId: "attendance", station: "work.att-dashboard" },
+  },
+  {
+    id: "attendance-checkin",
+    lines: ["a5-checkin"],
+    phrases: ["how does check-in work", "check in", "check-in", "qr code", "scan to check in"],
+    keywords: ["qr", "scan", "check-in", "checkin"],
+    chips: ["Leave requests", "How is salary worked out?", "Back to projects"],
+    present: { projectId: "attendance", station: "work.att-checkin" },
+  },
+  {
+    id: "attendance-leave",
+    lines: ["a5-leave"],
+    // No bare "leave" keyword: it is too common in unrelated questions.
+    phrases: [
+      "leave requests",
+      "leave request",
+      "apply for leave",
+      "leave approval",
+      "leave balance",
+      "how does leave work",
+    ],
+    keywords: [],
+    chips: ["How does check-in work?", "How is salary worked out?", "Back to projects"],
+    present: { projectId: "attendance", station: "work.att-leave" },
+  },
+  {
+    id: "attendance-salary",
+    lines: ["a5-salary"],
+    // Phrase matches beat the bio probe, so these reach the app walkthrough, not "your salary".
+    phrases: [
+      "how is salary worked out",
+      "how does salary work",
+      "salary calculation",
+      "salary page",
+      "payroll",
+      "payslips",
+      "payslip",
+    ],
+    keywords: ["payroll", "payslip", "payslips", "deductions"],
+    chips: ["How does check-in work?", "Leave requests", "Back to projects"],
+    present: { projectId: "attendance", station: "work.att-salary" },
   },
   {
     id: "aakruti",
@@ -87,6 +152,7 @@ export const intents: readonly IntentDef[] = [
     ],
     keywords: ["aakruti", "ecommerce", "e-commerce", "shop", "store"],
     chips: ["How does browsing work?", "Product page", "Cart and checkout", "Back to projects"],
+    present: { projectId: "aakruti", station: "work.home" },
   },
   {
     id: "aakruti-browse",
@@ -94,6 +160,7 @@ export const intents: readonly IntentDef[] = [
     phrases: ["how does browsing work", "product catalogue", "catalog", "browse"],
     keywords: ["browse", "catalogue", "catalog"],
     chips: ["Product page", "Cart and checkout", "Back to projects"],
+    present: { projectId: "aakruti", station: "work.browse" },
   },
   {
     id: "aakruti-product",
@@ -101,6 +168,7 @@ export const intents: readonly IntentDef[] = [
     phrases: ["product page", "product details"],
     keywords: ["product", "details", "page"],
     chips: ["Browse", "Cart and checkout", "Back to projects"],
+    present: { projectId: "aakruti", station: "work.product" },
   },
   {
     id: "aakruti-cart",
@@ -108,6 +176,7 @@ export const intents: readonly IntentDef[] = [
     phrases: ["cart and checkout", "checkout", "add to cart", "what about checkout"],
     keywords: ["cart", "checkout", "basket"],
     chips: ["Browse", "Tech stack?", "Back to projects"],
+    present: { projectId: "aakruti", station: "work.cart" },
   },
   {
     id: "aakruti-stack",
@@ -115,6 +184,7 @@ export const intents: readonly IntentDef[] = [
     phrases: ["tech stack", "what stack", "libraries", "framework"],
     keywords: ["stack", "tech", "library", "libraries", "framework"],
     chips: ["Show me Aakruti", "How is this site built?", "Back to projects"],
+    present: { projectId: "aakruti", station: "work.home" },
   },
   {
     id: "ai-use",

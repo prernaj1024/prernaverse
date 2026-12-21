@@ -1,21 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { SECTION_STATION, STATIONS, type StationId } from "@/stage/stations";
+import { SECTION_STATION, STATION_IDS, STATIONS, type StationId } from "@/stage/stations";
 import { useStageStore } from "@/stage/store";
 
-const ORDER: StationId[] = [
-  "presence",
-  "work.intro",
-  "work.home",
-  "work.browse",
-  "work.product",
-  "work.cart",
-  "work.assistant",
-  "work.orders",
-  "about",
-  "contact",
-];
+const ORDER: readonly StationId[] = STATION_IDS;
 
 function stationFromSection(id: string | null): StationId {
   if (!id) return "presence";
@@ -32,7 +21,7 @@ export function useStationScroll() {
     const ratios = new Map<string, number>();
 
     const apply = () => {
-      // During Aakruti present, speech owns the station → slide. Scroll IO would fight it.
+      // During a project presentation, speech owns the station → slide. Scroll IO would fight it.
       if (useStageStore.getState().workMode === "present") return;
 
       let bestId = "presence";

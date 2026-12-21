@@ -84,6 +84,60 @@ export const dialogueLines = [
     gesture: "Point",
   },
   {
+    id: "a5-attendance",
+    spoken:
+      "This is Aakruti Attendance, a staff and attendance app for the Aakruti jewellery workshop. The admin sees who's in, who's late, and who's absent at a glance.",
+    caption:
+      "This is Aakruti Attendance, a staff and attendance app for the Aakruti jewellery workshop. The admin sees who's in, who's late, and who's absent at a glance.",
+    station: "work.att-dashboard",
+    gesture: "Point",
+  },
+  {
+    id: "a5-checkin",
+    spoken:
+      "Staff check in by scanning a Q R code at the entrance. The app also checks their location and their registered phone, so nobody can check in for someone else.",
+    caption:
+      "Staff check in by scanning a QR code at the entrance. The app also checks their location and their registered phone, so nobody can check in for someone else.",
+    station: "work.att-checkin",
+    gesture: "Point",
+  },
+  {
+    id: "a5-calendar",
+    spoken:
+      "The admin gets a calendar of everyone's attendance, and can fix a day or approve a correction request.",
+    caption:
+      "The admin gets a calendar of everyone's attendance, and can fix a day or approve a correction request.",
+    station: "work.att-calendar",
+    gesture: "Point",
+  },
+  {
+    id: "a5-leave",
+    spoken:
+      "Staff apply for leave from their phone. The admin approves or rejects it, and days beyond the balance become unpaid.",
+    caption:
+      "Staff apply for leave from their phone. The admin approves or rejects it, and days beyond the balance become unpaid.",
+    station: "work.att-leave",
+    gesture: "Point",
+  },
+  {
+    id: "a5-salary",
+    spoken:
+      "At the end of the month, salary is worked out from attendance, with deductions and night shift pay. The admin reviews it, then locks the month.",
+    caption:
+      "At the end of the month, salary is worked out from attendance, with deductions and night-shift pay. The admin reviews it, then locks the month.",
+    station: "work.att-salary",
+    gesture: "Point",
+  },
+  {
+    id: "a5-hindi",
+    spoken:
+      "The whole app works in English and Hindi, and every change is recorded in an activity log.",
+    caption:
+      "The whole app works in English and Hindi, and every change is recorded in an activity log.",
+    station: "work.att-hindi",
+    gesture: "Point",
+  },
+  {
     id: "a3-learn",
     spoken: "I learn by building. If I can't walk you through a project, it doesn't go on this site.",
     caption: "I learn by building. If I can't walk you through a project, it doesn't go on this site.",

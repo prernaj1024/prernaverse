@@ -1,20 +1,19 @@
+import type { DialogueLineId } from "@/content/dialogue";
+import type { StationId } from "@/stage/stations";
+
 export type NavLink = {
   href: string;
   label: string;
 };
 
 export type ProjectPanel = {
+  /** Unique across all projects: it becomes the `work-<id>` anchor. */
   id: string;
   label: string;
   image: string;
-  station:
-    | "work.intro"
-    | "work.home"
-    | "work.browse"
-    | "work.product"
-    | "work.cart"
-    | "work.assistant"
-    | "work.orders";
+  station: StationId;
+  /** Narration for this slide; its station advances the projection. */
+  lineId: DialogueLineId;
 };
 
 export type Project = {
@@ -28,6 +27,8 @@ export type Project = {
   cover: string;
   demoUrl?: string;
   panels: readonly ProjectPanel[];
+  /** Suggested questions shown while this project is presented. */
+  presentChips?: readonly string[];
   /** When false, cover shows in gallery but is not presentable yet. */
   presentable?: boolean;
   upcoming?: boolean;
