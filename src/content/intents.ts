@@ -64,6 +64,7 @@ export const intents: readonly IntentDef[] = [
       "what are you working on",
       "your role",
       "software development intern",
+      "web development intern",
     ],
     keywords: ["build", "role", "intern", "full stack", "fullstack", "workflow", "job"],
     chips: ["Show me projects", "How do you use AI?", "Get in touch"],

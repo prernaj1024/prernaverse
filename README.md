@@ -2,7 +2,7 @@
 
 An interactive portfolio where a 3D presenter, Prerna, answers questions and walks visitors through my work. Ask by typing, tapping a prompt, or using the mic, and she replies with voice, facial animation and lip-sync.
 
-I'm a software development intern. This site is built to show full-stack web work, not just describe it.
+I'm a web development intern. I build Next.js projects with AI tools (planning in ChatGPT, building and debugging in Cursor), and this site is built to show that work, not just describe it.
 
 **Live demo: [prernaverse.vercel.app](https://prernaverse.vercel.app)**
 

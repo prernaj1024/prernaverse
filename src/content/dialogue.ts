@@ -79,9 +79,9 @@ export const dialogueLines = [
   {
     id: "a2-stack",
     spoken:
-      "Aakruti is built with Next J S, React and TypeScript, on a PostgreSQL database through Prisma. The shopping assistant uses Gemini, and payments go through Razorpay.",
+      "Aakruti is built with Next J S, React and TypeScript, on a PostgreSQL database through Prisma. It has a Gemini shopping assistant and a virtual jewellery try-on.",
     caption:
-      "Aakruti is built with Next.js, React and TypeScript, on a PostgreSQL database through Prisma. The shopping assistant uses Gemini, and payments go through Razorpay.",
+      "Aakruti is built with Next.js, React and TypeScript, on a PostgreSQL database through Prisma. It has a Gemini shopping assistant and a virtual jewellery try-on.",
     station: "work.home",
     gesture: "Point",
   },
@@ -151,9 +151,9 @@ export const dialogueLines = [
   {
     id: "a5-stack",
     spoken:
-      "Aakruti Attendance is built with Next J S, React and TypeScript, on PostgreSQL through Prisma. I wrote its own sign-in with authenticator codes, and a small background worker runs the scheduled jobs.",
+      "Aakruti Attendance is built with Next J S, React and TypeScript, on PostgreSQL through Prisma. I built it with Cursor, and it has its own sign-in with authenticator codes.",
     caption:
-      "Aakruti Attendance is built with Next.js, React and TypeScript, on PostgreSQL through Prisma. I wrote its own sign-in with authenticator codes, and a small background worker runs the scheduled jobs.",
+      "Aakruti Attendance is built with Next.js, React and TypeScript, on PostgreSQL through Prisma. I built it with Cursor, and it has its own sign-in with authenticator codes.",
     station: "work.att-dashboard",
     gesture: "Point",
   },
@@ -181,9 +181,9 @@ export const dialogueLines = [
   {
     id: "a3-ai",
     spoken:
-      "I use A I tools where they actually help: drafting, checking, and taking the repetitive steps out of a workflow.",
+      "I plan with ChatGPT and build with Cursor, and I check what they produce before it goes on this site.",
     caption:
-      "I use AI tools where they actually help: drafting, checking, and taking the repetitive steps out of a workflow.",
+      "I plan with ChatGPT and build with Cursor, and I check what they produce before it goes on this site.",
     station: "about",
   },
   {

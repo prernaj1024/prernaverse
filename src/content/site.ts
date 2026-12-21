@@ -10,7 +10,7 @@ export const site = {
   name: "PRERNAVERSE",
   title: "PRERNAVERSE",
   description:
-    "Prerna is a software development intern building full-stack web apps and practical AI workflows.",
+    "Prerna is a web development intern building responsive web apps, using AI tools to plan, build and debug them.",
 } as const;
 
 export const navLinks: readonly NavLink[] = [
@@ -22,10 +22,10 @@ export const navLinks: readonly NavLink[] = [
 ];
 
 export const hero = {
-  eyebrow: "Software Development Intern",
+  eyebrow: "Web Development Intern",
   title: "Prerna",
   mark: ".OS",
-  lede: "I build full-stack web apps and practical AI workflows.",
+  lede: "I build responsive web apps, using AI tools to plan, build and debug them.",
   primary: { href: "#work", label: "View projects" },
   secondary: { href: "#contact", label: "Get in touch" },
 } as const;
@@ -83,8 +83,8 @@ export const projects: readonly Project[] = [
       "Tailwind CSS",
       "PostgreSQL with Prisma",
       "Gemini chat assistant",
-      "Razorpay payments",
       "FASHN virtual try-on",
+      "Demo UPI checkout (payments in demo mode)",
     ],
     cover: "/projects/aakruti/cover.jpg",
     demoUrl: "https://aakruti-e-commerce.vercel.app/",
@@ -230,7 +230,7 @@ export const aboutCopy = {
   eyebrow: "About",
   title: "About Prerna",
   quote: "I learn by building software I can explain.",
-  text: "I am a software development intern. Most of my time goes into full-stack web apps: the pages people use, the data behind them, and the path from one screen to the next. I also use practical AI tools in that work, for drafting, checking, and taking the repetitive steps out of a workflow. I am still learning the engineering, and I would rather show a project than a list of claims.",
+  text: "I am a web development intern at Simplileap Digitals, training on HTML, CSS, JavaScript and WordPress. Outside that, I build Next.js projects with AI tools: I plan with ChatGPT, then direct and debug the build in Cursor. I am still learning the engineering underneath, and I would rather show a project than a list of claims.",
 } as const;
 
 export const principles: readonly Principle[] = [
@@ -244,7 +244,7 @@ export const principles: readonly Principle[] = [
   },
   {
     title: "Use AI where it helps",
-    text: "I use AI tools for practical steps in a workflow. Known questions on this page play recorded lines. New questions can use live voice when the keys are set.",
+    text: "I plan with ChatGPT and build with Cursor, and I check what they produce. Known questions on this page play recorded lines. New questions can use live voice when the keys are set.",
   },
   {
     title: "Skip the fake numbers",
