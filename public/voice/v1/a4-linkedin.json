@@ -1,73 +1,78 @@
 {
-  "id": "a3-numbers",
-  "duration": 5.32,
+  "id": "a4-linkedin",
+  "duration": 4.833,
   "visemes": [
     {
       "t": 0,
       "viseme": "viseme_aa"
     },
     {
-      "t": 0.38,
+      "t": 0.33,
       "viseme": "viseme_E"
     },
     {
-      "t": 0.76,
+      "t": 0.66,
       "viseme": "viseme_I"
     },
     {
-      "t": 1.1400000000000001,
+      "t": 0.99,
       "viseme": "viseme_O"
     },
     {
-      "t": 1.52,
+      "t": 1.32,
       "viseme": "viseme_U"
     },
     {
-      "t": 1.9,
+      "t": 1.65,
       "viseme": "viseme_PP"
     },
     {
-      "t": 2.2800000000000002,
+      "t": 1.98,
       "viseme": "viseme_aa"
     },
     {
-      "t": 2.66,
+      "t": 2.31,
       "viseme": "viseme_E"
     },
     {
-      "t": 3.04,
+      "t": 2.64,
       "viseme": "viseme_I"
     },
     {
-      "t": 3.42,
+      "t": 2.97,
       "viseme": "viseme_O"
     },
     {
-      "t": 3.8,
+      "t": 3.3,
       "viseme": "viseme_U"
     },
     {
-      "t": 4.18,
+      "t": 3.63,
       "viseme": "viseme_PP"
     },
     {
-      "t": 4.5600000000000005,
+      "t": 3.96,
       "viseme": "viseme_aa"
     },
     {
-      "t": 4.94,
+      "t": 4.29,
       "viseme": "viseme_E"
     },
     {
-      "t": 5.2700000000000005,
+      "t": 4.79,
       "viseme": "viseme_sil"
     }
   ],
   "sentences": [
     {
       "t": 0,
-      "end": 5.32,
-      "text": "And if I haven't measured something, you won't see a number for it here."
+      "end": 2.77,
+      "text": "You'll find my LinkedIn in the contact section."
+    },
+    {
+      "t": 2.77,
+      "end": 4.833,
+      "text": "Tap the LinkedIn button to open it."
     }
   ]
 }

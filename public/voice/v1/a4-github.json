@@ -1,97 +1,98 @@
 {
-  "id": "a3-ai",
-  "duration": 7.6,
+  "id": "a4-github",
+  "duration": 6.269,
   "visemes": [
     {
       "t": 0,
       "viseme": "viseme_aa"
     },
     {
-      "t": 0.38,
+      "t": 0.33,
       "viseme": "viseme_E"
     },
     {
-      "t": 0.76,
+      "t": 0.66,
       "viseme": "viseme_I"
     },
     {
-      "t": 1.1400000000000001,
+      "t": 0.99,
       "viseme": "viseme_O"
     },
     {
-      "t": 1.52,
+      "t": 1.32,
       "viseme": "viseme_U"
     },
     {
-      "t": 1.9,
+      "t": 1.65,
       "viseme": "viseme_PP"
     },
     {
-      "t": 2.2800000000000002,
+      "t": 1.98,
       "viseme": "viseme_aa"
     },
     {
-      "t": 2.66,
+      "t": 2.31,
       "viseme": "viseme_E"
     },
     {
-      "t": 3.04,
+      "t": 2.64,
       "viseme": "viseme_I"
     },
     {
-      "t": 3.42,
+      "t": 2.97,
       "viseme": "viseme_O"
     },
     {
-      "t": 3.8,
+      "t": 3.3,
       "viseme": "viseme_U"
     },
     {
-      "t": 4.18,
+      "t": 3.63,
       "viseme": "viseme_PP"
     },
     {
-      "t": 4.5600000000000005,
+      "t": 3.96,
       "viseme": "viseme_aa"
     },
     {
-      "t": 4.94,
+      "t": 4.29,
       "viseme": "viseme_E"
     },
     {
-      "t": 5.32,
+      "t": 4.62,
       "viseme": "viseme_I"
     },
     {
-      "t": 5.7,
+      "t": 4.95,
       "viseme": "viseme_O"
     },
     {
-      "t": 6.08,
+      "t": 5.28,
       "viseme": "viseme_U"
     },
     {
-      "t": 6.46,
+      "t": 5.61,
       "viseme": "viseme_PP"
     },
     {
-      "t": 6.84,
+      "t": 5.94,
       "viseme": "viseme_aa"
     },
     {
-      "t": 7.22,
-      "viseme": "viseme_E"
-    },
-    {
-      "t": 7.55,
+      "t": 6.226,
       "viseme": "viseme_sil"
     }
   ],
   "sentences": [
     {
       "t": 0,
-      "end": 7.6,
-      "text": "I use AI tools where they actually help: drafting, checking, and taking the repetitive steps out of a workflow."
+      "end": 2.451,
+      "text": "My GitHub is linked in the contact section."
+    },
+    {
+      "t": 2.45,
+      "end": 6.269,
+      "text": "The attendance app also has a View code button in its presentation."
     }
   ]
 }

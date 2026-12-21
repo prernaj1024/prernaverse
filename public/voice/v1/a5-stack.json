@@ -1,0 +1,159 @@
+{
+  "id": "a5-stack",
+  "duration": 10.919,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.33,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.66,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 0.99,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.32,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.65,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 1.98,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.31,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 2.64,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 2.97,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 3.3,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 3.63,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 3.96,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 4.29,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 4.62,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 4.95,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 5.28,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 5.61,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 5.94,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 6.27,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 6.6,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 6.93,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 7.26,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 7.59,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 7.92,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 8.25,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 8.58,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 8.91,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 9.24,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 9.57,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 9.9,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 10.23,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 10.56,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 10.876,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 2.455,
+      "text": "Aakruti Attendance is built with Next."
+    },
+    {
+      "t": 2.46,
+      "end": 6.009,
+      "text": "js, React and TypeScript, on PostgreSQL through Prisma."
+    },
+    {
+      "t": 6.01,
+      "end": 10.919,
+      "text": "I built it with Cursor, and it has its own sign-in with authenticator codes."
+    }
+  ]
+}

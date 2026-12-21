@@ -20,10 +20,6 @@ export type IntentId =
   | "aakruti-product"
   | "aakruti-cart"
   | "aakruti-stack"
-  | "ai-use"
-  | "how-you-learn"
-  | "analyse"
-  | "site-build"
   | "resume"
   | "github"
   | "linkedin"
@@ -54,7 +50,7 @@ export const intents: readonly IntentDef[] = [
     lines: ["a1-hello"],
     phrases: ["who are you", "who is prerna", "introduce yourself", "what's your name", "what is your name"],
     keywords: ["who", "prerna", "introduce", "yourself", "name"],
-    chips: ["What do you do?", "Show me projects", "How is this site built?"],
+    chips: ["What do you do?", "Show me projects", "Your resume?"],
   },
   {
     id: "what-you-build",
@@ -70,7 +66,7 @@ export const intents: readonly IntentDef[] = [
       "web development intern",
     ],
     keywords: ["build", "role", "intern", "full stack", "fullstack", "workflow", "job"],
-    chips: ["Show me projects", "How do you use AI?", "Get in touch"],
+    chips: ["Show me projects", "Your GitHub?", "Get in touch"],
   },
   {
     id: "projects",
@@ -253,36 +249,8 @@ export const intents: readonly IntentDef[] = [
     lines: ["a2-stack"],
     phrases: ["tech stack", "what stack", "libraries", "framework"],
     keywords: ["stack", "tech", "library", "libraries", "framework"],
-    chips: ["Show me Aakruti", "How is this site built?", "Back to projects"],
+    chips: ["Show me Aakruti", "Show me the attendance app", "Back to projects"],
     present: { projectId: "aakruti", station: "work.home" },
-  },
-  {
-    id: "ai-use",
-    lines: ["a3-ai"],
-    phrases: ["how do you use ai", "artificial intelligence", "ai tools"],
-    keywords: ["ai", "artificial", "tools", "workflow"],
-    chips: ["How do you learn?", "How is this site built?", "Get in touch"],
-  },
-  {
-    id: "how-you-learn",
-    lines: ["a3-learn", "a3-numbers"],
-    phrases: ["how do you learn", "how you learn", "your approach"],
-    keywords: ["learn", "building", "measure", "numbers"],
-    chips: ["How do you use AI?", "What is Aakruti?", "Get in touch"],
-  },
-  {
-    id: "analyse",
-    lines: ["a3-analyse"],
-    phrases: ["what is analyse", "what is analyze", "explain analyse", "explain analyze"],
-    keywords: ["analyse", "analyze"],
-    chips: ["How do you learn?", "How do you use AI?", "Get in touch"],
-  },
-  {
-    id: "site-build",
-    lines: ["q-site"],
-    phrases: ["how is this site built", "what is this site", "next js", "three js", "3d stage", "is this live"],
-    keywords: ["site", "next", "three", "3d", "built", "browser"],
-    chips: ["Who are you?", "What is Aakruti?", "Get in touch"],
   },
   {
     id: "resume",

@@ -92,12 +92,8 @@ test("aakruti synonyms", () => {
   assert.equal(routeQuery("ecommerce project").intent, "aakruti");
 });
 
-test("british analyse", () => {
+test("american spellings normalise to british", () => {
   assert.equal(normaliseQuery("what is analyze"), "what is analyse");
-  assert.equal(routeQuery("what is analyze").intent, "analyse");
-  assert.equal(routeQuery("what is analyse").intent, "analyse");
-  assert.deepEqual([...routeQuery("what is analyze").lineIds], ["a3-analyse"]);
-  assert.deepEqual([...routeQuery("what is analyse").lineIds], ["a3-analyse"]);
 });
 
 test("british catalogue matches browse", () => {
@@ -116,8 +112,9 @@ test("unknown below threshold", () => {
   assert.equal(routeQuery("pizza recipe please").intent, "unknown");
 });
 
-test("site build", () => {
-  assert.equal(routeQuery("how is this site built").intent, "site-build");
+test("questions without a recorded answer go to unknown", () => {
+  assert.equal(routeQuery("how is this site built").intent, "unknown");
+  assert.equal(routeQuery("what is analyse").intent, "unknown");
 });
 
 test("stack keywords", () => {

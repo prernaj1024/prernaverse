@@ -169,32 +169,6 @@ export const dialogueLines = [
     gesture: "Point",
   },
   {
-    id: "a3-learn",
-    spoken: "I learn by building. If I can't walk you through a project, it doesn't go on this site.",
-    caption: "I learn by building. If I can't walk you through a project, it doesn't go on this site.",
-    station: "about",
-  },
-  {
-    id: "a3-analyse",
-    spoken: "Analyse reads a brief and points out what's unclear, and what to check first.",
-    caption: "Analyse reads a brief and points out what's unclear, and what to check first.",
-    station: "about",
-  },
-  {
-    id: "a3-ai",
-    spoken:
-      "I plan with ChatGPT and build with Cursor, and I check what they produce before it goes on this site.",
-    caption:
-      "I plan with ChatGPT and build with Cursor, and I check what they produce before it goes on this site.",
-    station: "about",
-  },
-  {
-    id: "a3-numbers",
-    spoken: "And if I haven't measured something, you won't see a number for it here.",
-    caption: "And if I haven't measured something, you won't see a number for it here.",
-    station: "about",
-  },
-  {
     id: "a4-contact",
     spoken: "If you'd like to talk about an internship or a project, the contact section is just below.",
     caption: "If you'd like to talk about an internship or a project, the contact section is just below.",
@@ -232,14 +206,6 @@ export const dialogueLines = [
     caption: "Hello again.",
     station: "presence",
     gesture: "Wave",
-  },
-  {
-    id: "q-site",
-    spoken:
-      "This site is one Next J S page. The 3D stage runs in your browser, and my voice is recorded, not generated.",
-    caption:
-      "This site is one Next.js page. The 3D stage runs in your browser, and my voice is recorded, not generated.",
-    station: "presence",
   },
   {
     id: "q-boundary",

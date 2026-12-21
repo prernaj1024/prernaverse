@@ -1,0 +1,74 @@
+{
+  "id": "a4-resume",
+  "duration": 4.441,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.33,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.66,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 0.99,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.32,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.65,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 1.98,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.31,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 2.64,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 2.97,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 3.3,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 3.63,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 3.96,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 4.398,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 2.317,
+      "text": "My resume is in the contact section."
+    },
+    {
+      "t": 2.32,
+      "end": 4.441,
+      "text": "Tap the Resume button to open it."
+    }
+  ]
+}
