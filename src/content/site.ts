@@ -304,6 +304,7 @@ export const outcomes: readonly Outcome[] = [
 export const profileLinks: readonly NavLink[] = [
   { href: "https://www.linkedin.com/in/prerna-jawalkar-25644825a/", label: "LinkedIn" },
   { href: "https://github.com/prernaj1024", label: "GitHub" },
+  { href: "/resume.pdf", label: "Resume" },
 ];
 
 export const contactCopy = {
