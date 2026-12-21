@@ -162,7 +162,7 @@ export const projects: readonly Project[] = [
       "Node background worker",
       "QR, PDF and Excel tools",
     ],
-    cover: "/projects/attendance/dashboard.png",
+    cover: "/projects/attendance/cover.jpg",
     demoUrl: "https://aakruti2-attendance.vercel.app/",
     repoUrl: "https://github.com/prernaj1024/aakruti2-attendance",
     presentable: true,
