@@ -24,8 +24,10 @@ export const dialogueLines = [
   },
   {
     id: "a1-role",
-    spoken: "I'm a software development intern. I build full stack web apps and practical A I workflows.",
-    caption: "I'm a software development intern. I build full-stack web apps and practical AI workflows.",
+    spoken:
+      "I'm a web development intern. I build responsive web apps, and I use A I tools to plan, build and debug them.",
+    caption:
+      "I'm a web development intern. I build responsive web apps, and I use AI tools to plan, build and debug them.",
     station: "presence",
   },
   {

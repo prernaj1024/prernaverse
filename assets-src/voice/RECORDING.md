@@ -15,7 +15,7 @@ Record each line as `assets-src/voice/<id>.wav`.
 | ID | Spoken (exact) |
 | --- | --- |
 | a1-hello | Hi, I'm Prerna. Welcome to Prernaverse. |
-| a1-role | I'm a software development intern. I build full stack web apps and practical A I workflows. |
+| a1-role | I'm a web development intern. I build responsive web apps, and I use A I tools to plan, build and debug them. |
 | a1-invite | I'd rather show you my work than list claims. Scroll down, or ask me something. |
 | a2-aakruti | This is Aakruti. It's an e-commerce web app, and it's the main project in this portfolio. |
 | a2-browse | You start by browsing the product catalogue. |

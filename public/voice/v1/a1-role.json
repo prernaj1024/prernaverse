@@ -1,27 +1,102 @@
 {
   "id": "a1-role",
-  "duration": 5.564,
+  "duration": 6.766,
   "visemes": [
-    { "t": 0, "viseme": "viseme_aa" },
-    { "t": 0.35, "viseme": "viseme_E" },
-    { "t": 0.7, "viseme": "viseme_I" },
-    { "t": 1.04, "viseme": "viseme_O" },
-    { "t": 1.39, "viseme": "viseme_U" },
-    { "t": 1.74, "viseme": "viseme_PP" },
-    { "t": 2.09, "viseme": "viseme_aa" },
-    { "t": 2.43, "viseme": "viseme_E" },
-    { "t": 2.78, "viseme": "viseme_I" },
-    { "t": 3.13, "viseme": "viseme_O" },
-    { "t": 3.48, "viseme": "viseme_U" },
-    { "t": 3.83, "viseme": "viseme_PP" },
-    { "t": 4.17, "viseme": "viseme_aa" },
-    { "t": 4.52, "viseme": "viseme_E" },
-    { "t": 4.87, "viseme": "viseme_I" },
-    { "t": 5.22, "viseme": "viseme_O" },
-    { "t": 5.52, "viseme": "viseme_sil" }
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.33,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.66,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 0.99,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.32,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.65,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 1.98,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.31,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 2.64,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 2.97,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 3.3,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 3.63,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 3.96,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 4.29,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 4.62,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 4.95,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 5.28,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 5.61,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 5.94,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 6.27,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 6.723,
+      "viseme": "viseme_sil"
+    }
   ],
   "sentences": [
-    { "t": 0, "end": 2.78, "text": "I'm a software development intern." },
-    { "t": 2.78, "end": 5.564, "text": "I build full-stack web apps and practical AI workflows." }
+    {
+      "t": 0,
+      "end": 1.83,
+      "text": "I'm a web development intern."
+    },
+    {
+      "t": 1.83,
+      "end": 6.766,
+      "text": "I build responsive web apps, and I use AI tools to plan, build and debug them."
+    }
   ]
 }
