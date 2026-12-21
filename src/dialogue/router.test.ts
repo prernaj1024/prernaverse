@@ -59,6 +59,16 @@ test("attendance slide questions", () => {
   assert.equal(routeQuery("leave requests").intent, "attendance-leave");
   assert.equal(routeQuery("how is salary worked out").intent, "attendance-salary");
   assert.equal(routeQuery("payroll").intent, "attendance-salary");
+  assert.equal(routeQuery("correction requests").intent, "attendance-calendar");
+  assert.equal(routeQuery("does it work in hindi").intent, "attendance-hindi");
+});
+
+test("attendance who and demo questions", () => {
+  assert.deepEqual([...routeQuery("who is it for").lineIds], ["a5-who"]);
+  assert.equal(routeQuery("who uses the attendance app").intent, "attendance-who");
+  assert.deepEqual([...routeQuery("can I try the attendance app").lineIds], ["a5-demo"]);
+  assert.equal(routeQuery("is there an attendance live demo").intent, "attendance-demo");
+  assert.equal(routeQuery("who are you").intent, "who");
 });
 
 test("salary about the app is not a bio probe, personal salary still is", () => {

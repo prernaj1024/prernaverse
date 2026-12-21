@@ -1,0 +1,117 @@
+{
+  "id": "a5-demo",
+  "duration": 8.202,
+  "visemes": [
+    {
+      "t": 0,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 0.327,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 0.654,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 0.981,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 1.308,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 1.635,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 1.962,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 2.289,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 2.616,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 2.943,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 3.27,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 3.597,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 3.924,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 4.251,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 4.578,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 4.905,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 5.232,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 5.559,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 5.886,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 6.213,
+      "viseme": "viseme_E"
+    },
+    {
+      "t": 6.54,
+      "viseme": "viseme_I"
+    },
+    {
+      "t": 6.867,
+      "viseme": "viseme_O"
+    },
+    {
+      "t": 7.194,
+      "viseme": "viseme_U"
+    },
+    {
+      "t": 7.521,
+      "viseme": "viseme_PP"
+    },
+    {
+      "t": 7.848,
+      "viseme": "viseme_aa"
+    },
+    {
+      "t": 8.159,
+      "viseme": "viseme_sil"
+    }
+  ],
+  "sentences": [
+    {
+      "t": 0,
+      "end": 8.202,
+      "text": "There's a live demo. Open it from the presentation and sign in as staff or admin with one click. Everyone in it is fictional."
+    }
+  ]
+}

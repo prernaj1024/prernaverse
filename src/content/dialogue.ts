@@ -138,6 +138,24 @@ export const dialogueLines = [
     gesture: "Point",
   },
   {
+    id: "a5-who",
+    spoken:
+      "It's built for the workshop. Staff use it on their phones, and the admin manages everything from a dashboard.",
+    caption:
+      "It's built for the workshop. Staff use it on their phones, and the admin manages everything from a dashboard.",
+    station: "work.att-dashboard",
+    gesture: "Point",
+  },
+  {
+    id: "a5-demo",
+    spoken:
+      "There's a live demo. Open it from the presentation and sign in as staff or admin with one click. Everyone in it is fictional.",
+    caption:
+      "There's a live demo. Open it from the presentation and sign in as staff or admin with one click. Everyone in it is fictional.",
+    station: "work.att-dashboard",
+    gesture: "Point",
+  },
+  {
     id: "a3-learn",
     spoken: "I learn by building. If I can't walk you through a project, it doesn't go on this site.",
     caption: "I learn by building. If I can't walk you through a project, it doesn't go on this site.",

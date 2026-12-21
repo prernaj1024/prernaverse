@@ -152,7 +152,7 @@ export const projects: readonly Project[] = [
     cover: "/projects/attendance/dashboard.png",
     demoUrl: "https://aakruti2-attendance.vercel.app/",
     presentable: true,
-    presentChips: ["How does check-in work?", "Leave requests", "How is salary worked out?", "Back to projects"],
+    presentChips: ["Who is it for?", "How does check-in work?", "Can I try the attendance app?", "Back to projects"],
     panels: [
       {
         id: "att-dashboard",

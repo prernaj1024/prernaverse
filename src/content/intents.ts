@@ -7,6 +7,10 @@ export type IntentId =
   | "what-you-build"
   | "projects"
   | "attendance"
+  | "attendance-who"
+  | "attendance-demo"
+  | "attendance-calendar"
+  | "attendance-hindi"
   | "attendance-checkin"
   | "attendance-leave"
   | "attendance-salary"
@@ -79,22 +83,53 @@ export const intents: readonly IntentDef[] = [
     keywords: ["projects", "portfolio"],
     chips: ["Show me Aakruti", "Show me the attendance app", "Who are you?"],
   },
-  // Attendance intents sit before Aakruti so "Aakruti Attendance" phrases win the tie.
+  // Attendance intents sit before Aakruti so "Aakruti Attendance" phrases win the tie, and the
+  // single-slide questions sit before the walkthrough so "who uses the attendance app" wins too.
   {
-    id: "attendance",
-    lines: ["a5-attendance", "a5-checkin", "a5-calendar", "a5-leave", "a5-salary", "a5-hindi"],
+    id: "attendance-who",
+    lines: ["a5-who"],
     phrases: [
-      "aakruti attendance",
-      "attendance app",
-      "attendance project",
-      "attendance system",
-      "show me the attendance app",
-      "staff app",
-      "staff management",
+      "who is it for",
+      "who uses it",
+      "who is the app for",
+      "who uses the app",
+      "who is the attendance app for",
+      "who uses the attendance app",
     ],
-    keywords: ["attendance", "staff", "workshop", "hindi"],
-    chips: ["How does check-in work?", "Leave requests", "How is salary worked out?", "Back to projects"],
+    keywords: [],
+    chips: ["How does check-in work?", "Can I try the attendance app?", "Back to projects"],
     present: { projectId: "attendance", station: "work.att-dashboard" },
+  },
+  {
+    id: "attendance-demo",
+    lines: ["a5-demo"],
+    // "live" is a bio-probe word, so these phrases must name the topic to get past it.
+    phrases: [
+      "try the attendance app",
+      "attendance demo",
+      "attendance app demo",
+      "attendance live demo",
+      "demo of the attendance app",
+    ],
+    keywords: [],
+    chips: ["Who is it for?", "How does check-in work?", "Back to projects"],
+    present: { projectId: "attendance", station: "work.att-dashboard" },
+  },
+  {
+    id: "attendance-calendar",
+    lines: ["a5-calendar"],
+    phrases: ["attendance calendar", "correction request", "correction requests", "fix a day"],
+    keywords: ["calendar", "correction", "corrections"],
+    chips: ["Leave requests", "How is salary worked out?", "Back to projects"],
+    present: { projectId: "attendance", station: "work.att-calendar" },
+  },
+  {
+    id: "attendance-hindi",
+    lines: ["a5-hindi"],
+    phrases: ["hindi", "what languages", "which languages", "activity log"],
+    keywords: ["hindi", "language", "languages"],
+    chips: ["Who is it for?", "Can I try the attendance app?", "Back to projects"],
+    present: { projectId: "attendance", station: "work.att-hindi" },
   },
   {
     id: "attendance-checkin",
@@ -136,6 +171,22 @@ export const intents: readonly IntentDef[] = [
     keywords: ["payroll", "payslip", "payslips", "deductions"],
     chips: ["How does check-in work?", "Leave requests", "Back to projects"],
     present: { projectId: "attendance", station: "work.att-salary" },
+  },
+  {
+    id: "attendance",
+    lines: ["a5-attendance", "a5-checkin", "a5-calendar", "a5-leave", "a5-salary", "a5-hindi"],
+    phrases: [
+      "aakruti attendance",
+      "attendance app",
+      "attendance project",
+      "attendance system",
+      "show me the attendance app",
+      "staff app",
+      "staff management",
+    ],
+    keywords: ["attendance", "staff", "workshop"],
+    chips: ["Who is it for?", "How does check-in work?", "Can I try the attendance app?", "Back to projects"],
+    present: { projectId: "attendance", station: "work.att-dashboard" },
   },
   {
     id: "aakruti",

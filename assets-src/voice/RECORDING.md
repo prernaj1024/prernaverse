@@ -28,6 +28,8 @@ Record each line as `assets-src/voice/<id>.wav`.
 | a5-leave | Staff apply for leave from their phone. The admin approves or rejects it, and days beyond the balance become unpaid. |
 | a5-salary | At the end of the month, salary is worked out from attendance, with deductions and night shift pay. The admin reviews it, then locks the month. |
 | a5-hindi | The whole app works in English and Hindi, and every change is recorded in an activity log. |
+| a5-who | It's built for the workshop. Staff use it on their phones, and the admin manages everything from a dashboard. |
+| a5-demo | There's a live demo. Open it from the presentation and sign in as staff or admin with one click. Everyone in it is fictional. |
 | a3-modes | This workspace is for an assistant I'm building. It has three modes: Know, Analyse, and Act. |
 | a3-know | Know answers from notes you've saved, and names the source. |
 | a3-analyse | Analyse reads a brief and points out what's unclear, and what to check first. |
