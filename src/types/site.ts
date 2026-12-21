@@ -26,6 +26,8 @@ export type Project = {
   stack: readonly string[];
   cover: string;
   demoUrl?: string;
+  /** Only set for public repos: a private link is a 404 for visitors. */
+  repoUrl?: string;
   panels: readonly ProjectPanel[];
   /** Suggested questions shown while this project is presented. */
   presentChips?: readonly string[];

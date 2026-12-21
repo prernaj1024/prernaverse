@@ -78,8 +78,10 @@ export const dialogueLines = [
   },
   {
     id: "a2-stack",
-    spoken: "I'll add the exact libraries once I've written them up from the Aakruti codebase.",
-    caption: "I'll add the exact libraries once I've written them up from the Aakruti codebase.",
+    spoken:
+      "Aakruti is built with Next J S, React and TypeScript, on a PostgreSQL database through Prisma. The shopping assistant uses Gemini, and payments go through Razorpay.",
+    caption:
+      "Aakruti is built with Next.js, React and TypeScript, on a PostgreSQL database through Prisma. The shopping assistant uses Gemini, and payments go through Razorpay.",
     station: "work.home",
     gesture: "Point",
   },
@@ -143,6 +145,15 @@ export const dialogueLines = [
       "It's built for the workshop. Staff use it on their phones, and the admin manages everything from a dashboard.",
     caption:
       "It's built for the workshop. Staff use it on their phones, and the admin manages everything from a dashboard.",
+    station: "work.att-dashboard",
+    gesture: "Point",
+  },
+  {
+    id: "a5-stack",
+    spoken:
+      "Aakruti Attendance is built with Next J S, React and TypeScript, on PostgreSQL through Prisma. I wrote its own sign-in with authenticator codes, and a small background worker runs the scheduled jobs.",
+    caption:
+      "Aakruti Attendance is built with Next.js, React and TypeScript, on PostgreSQL through Prisma. I wrote its own sign-in with authenticator codes, and a small background worker runs the scheduled jobs.",
     station: "work.att-dashboard",
     gesture: "Point",
   },

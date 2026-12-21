@@ -12,6 +12,7 @@ export const INTENT_PERFORMANCE: Partial<
   attendance: { move: "Point", expression: "Smile" },
   "attendance-who": { move: "Talk", expression: "Smile" },
   "attendance-demo": { move: "Point", expression: "Smile" },
+  "attendance-stack": { move: "Think", expression: "Serious" },
   "attendance-calendar": { move: "Talk", expression: "Neutral" },
   "attendance-hindi": { move: "Talk", expression: "Smile" },
   "attendance-checkin": { move: "Talk", expression: "Neutral" },

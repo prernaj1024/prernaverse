@@ -134,7 +134,22 @@ export function ProjectShowcase() {
                   Open live demo
                 </a>
               ) : null}
+              {selected.repoUrl ? (
+                <a
+                  href={selected.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ui-chip px-3.5 py-2 text-[0.8rem]"
+                >
+                  View code
+                </a>
+              ) : null}
             </div>
+            {selected.stack.length ? (
+              <p className="mt-2 hidden text-[0.75rem] text-muted sm:block">
+                Built with {selected.stack.join(" · ")}
+              </p>
+            ) : null}
           </div>
 
           <div className="flex min-h-0 flex-1 flex-row items-end gap-3 sm:gap-5 lg:gap-8">

@@ -11,7 +11,9 @@ export function buildLiveKnowledge() {
       (project) =>
         `Project ${project.title} (${project.role}): ${project.overview}${
           project.features.length ? ` Features: ${project.features.join("; ")}.` : ""
-        }${project.demoUrl ? ` Demo: ${project.demoUrl}` : ""}`,
+        }${project.stack.length ? ` Stack: ${project.stack.join(", ")}.` : ""}${
+          project.demoUrl ? ` Demo: ${project.demoUrl}` : ""
+        }${project.repoUrl ? ` Code: ${project.repoUrl}` : ""}`,
     ),
     "Other listed projects are upcoming placeholders, not ready to present.",
   ]

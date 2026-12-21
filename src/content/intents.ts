@@ -9,6 +9,7 @@ export type IntentId =
   | "attendance"
   | "attendance-who"
   | "attendance-demo"
+  | "attendance-stack"
   | "attendance-calendar"
   | "attendance-hindi"
   | "attendance-checkin"
@@ -113,6 +114,20 @@ export const intents: readonly IntentDef[] = [
     ],
     keywords: [],
     chips: ["Who is it for?", "How does check-in work?", "Back to projects"],
+    present: { projectId: "attendance", station: "work.att-dashboard" },
+  },
+  {
+    id: "attendance-stack",
+    lines: ["a5-stack"],
+    phrases: [
+      "attendance tech stack",
+      "attendance stack",
+      "attendance app built",
+      "tech stack of the attendance app",
+      "how did you build the attendance app",
+    ],
+    keywords: [],
+    chips: ["Who is it for?", "Can I try the attendance app?", "Back to projects"],
     present: { projectId: "attendance", station: "work.att-dashboard" },
   },
   {

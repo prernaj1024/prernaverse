@@ -21,7 +21,7 @@ Record each line as `assets-src/voice/<id>.wav`.
 | a2-browse | You start by browsing the product catalogue. |
 | a2-product | Open a product, and you get a page with its details. |
 | a2-cart | Then you add items to the cart and carry on toward checkout. |
-| a2-stack | I'll add the exact libraries once I've written them up from the Aakruti codebase. |
+| a2-stack | Aakruti is built with Next J S, React and TypeScript, on a PostgreSQL database through Prisma. The shopping assistant uses Gemini, and payments go through Razorpay. |
 | a5-attendance | This is Aakruti Attendance, a staff and attendance app for the Aakruti jewellery workshop. The admin sees who's in, who's late, and who's absent at a glance. |
 | a5-checkin | Staff check in by scanning a Q R code at the entrance. The app also checks their location and their registered phone, so nobody can check in for someone else. |
 | a5-calendar | The admin gets a calendar of everyone's attendance, and can fix a day or approve a correction request. |
@@ -29,6 +29,7 @@ Record each line as `assets-src/voice/<id>.wav`.
 | a5-salary | At the end of the month, salary is worked out from attendance, with deductions and night shift pay. The admin reviews it, then locks the month. |
 | a5-hindi | The whole app works in English and Hindi, and every change is recorded in an activity log. |
 | a5-who | It's built for the workshop. Staff use it on their phones, and the admin manages everything from a dashboard. |
+| a5-stack | Aakruti Attendance is built with Next J S, React and TypeScript, on PostgreSQL through Prisma. I wrote its own sign-in with authenticator codes, and a small background worker runs the scheduled jobs. |
 | a5-demo | There's a live demo. Open it from the presentation and sign in as staff or admin with one click. Everyone in it is fictional. |
 | a3-modes | This workspace is for an assistant I'm building. It has three modes: Know, Analyse, and Act. |
 | a3-know | Know answers from notes you've saved, and names the source. |

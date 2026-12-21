@@ -71,6 +71,12 @@ test("attendance who and demo questions", () => {
   assert.equal(routeQuery("who are you").intent, "who");
 });
 
+test("attendance stack is separate from the shop stack", () => {
+  assert.deepEqual([...routeQuery("what is the attendance tech stack").lineIds], ["a5-stack"]);
+  assert.equal(routeQuery("how was the attendance app built").intent, "attendance-stack");
+  assert.equal(routeQuery("tech stack").intent, "aakruti-stack");
+});
+
 test("salary about the app is not a bio probe, personal salary still is", () => {
   assert.equal(routeQuery("how is salary worked out in the app").intent, "attendance-salary");
   assert.equal(routeQuery("what is your salary").intent, "boundary");
