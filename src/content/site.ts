@@ -246,10 +246,6 @@ export const principles: readonly Principle[] = [
     title: "Use AI where it helps",
     text: "I plan with ChatGPT and build with Cursor, and I check what they produce. Known questions on this page play recorded lines. New questions can use live voice when the keys are set.",
   },
-  {
-    title: "Skip the fake numbers",
-    text: "If I have not measured it, it does not go on the page.",
-  },
 ];
 
 export const architectureCopy = {
