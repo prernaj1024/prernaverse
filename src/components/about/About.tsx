@@ -17,7 +17,7 @@ export function About() {
         <Reveal delay={0.08}>
           <ol className="border-t border-line lg:mt-16">
             {principles.map((principle) => (
-              <li key={principle.title} className="border-b border-line py-6">
+              <li key={principle.title} className="border-b border-line py-6 last:border-b-0 last:pb-0">
                 <h3 className="font-display text-2xl font-light text-ink">{principle.title}</h3>
                 <p className="mt-2 max-w-sm leading-relaxed text-muted">{principle.text}</p>
               </li>
