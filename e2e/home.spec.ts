@@ -59,7 +59,7 @@ test.describe("PRERNAVERSE home", () => {
     await expect(page).toHaveURL(/#about/);
 
     await openNavIfNeeded(page);
-    await page.getByRole("link", { name: "System", exact: true }).first().click();
+    await page.getByRole("link", { name: "Tech", exact: true }).first().click();
     await expect(page.getByRole("heading", { name: "How this site is built" })).toBeVisible();
     await expect(page).toHaveURL(/#system/);
 

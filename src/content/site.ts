@@ -17,7 +17,7 @@ export const navLinks: readonly NavLink[] = [
   { href: "#presence", label: "Home" },
   { href: "#work", label: "Projects" },
   { href: "#about", label: "About" },
-  { href: "#system", label: "System" },
+  { href: "#system", label: "Tech" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -249,7 +249,7 @@ export const principles: readonly Principle[] = [
 ];
 
 export const architectureCopy = {
-  eyebrow: "Architecture",
+  eyebrow: "Tech",
   title: "How this site is built",
   intro:
     "One Next.js page. A Three.js humanoid presents the work. Known questions play recorded lines. New questions can use live voice when keys are set.",
