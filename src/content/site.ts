@@ -267,7 +267,7 @@ export const layers: readonly Layer[] = [
   {
     name: "Stage",
     detail:
-      "Three.js via React Three Fiber. The black-blazer humanoid is framed on the hero stage. Projects, About, System, and Contact use opaque sections so the copy stays readable. If WebGL is unavailable, Ask Prerna still works.",
+      "Three.js via React Three Fiber. The black-blazer humanoid is framed on the hero stage. Projects, About, Tech, and Contact use opaque sections so the copy stays readable. If WebGL is unavailable, Ask Prerna still works.",
   },
   {
     name: "Voice",

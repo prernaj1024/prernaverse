@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/content/site";
 import { ThemeProvider } from "@/theme/ThemeProvider";
 import { themeBootScript } from "@/theme/theme-boot";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </a>
           {children}
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );

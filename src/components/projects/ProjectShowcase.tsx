@@ -291,9 +291,9 @@ export function ProjectShowcase() {
                   sizes="(max-width: 640px) 100vw, 50vw"
                   unoptimized
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 from-10% via-black/40 via-45% to-transparent to-75%" />
                 <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
-                  <p className="text-[0.68rem] font-medium uppercase tracking-[0.18em] text-white/80">
+                  <p className="hidden text-[0.68rem] font-medium uppercase tracking-[0.18em] text-white/80 sm:block">
                     {project.index} · {project.role}
                   </p>
                   <h3 className="mt-1.5 font-display text-2xl font-medium tracking-[-0.03em] text-white md:text-3xl">
