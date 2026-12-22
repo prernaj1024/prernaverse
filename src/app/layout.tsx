@@ -18,11 +18,24 @@ const sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://prernaverse.vercel.app"),
   title: {
     default: "PRERNAVERSE",
     template: "%s · PRERNAVERSE",
   },
   description: site.description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "PRERNAVERSE",
+    title: "Prerna Jawalkar · Web Development Intern",
+    description: site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Prerna Jawalkar · Web Development Intern",
+    description: site.description,
+  },
 };
 
 export const viewport: Viewport = {

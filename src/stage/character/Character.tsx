@@ -7,7 +7,7 @@ import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js
 import * as THREE from "three";
 import { MODEL_PATHS } from "@/stage/character/model-contract";
 import { collectMorphMeshes } from "@/stage/character/morph-targets";
-import { useFace } from "@/stage/character/useFace";
+import { applyGaze, useFace } from "@/stage/character/useFace";
 import { useLipSync } from "@/stage/character/useLipSync";
 import { getStageState, useStageStore } from "@/stage/store";
 import type { VisemeTrack } from "@/voice/types";
@@ -177,7 +177,7 @@ function CharacterModel({
     };
   }, [scene]);
 
-  useFace(scene, face);
+  const gaze = useFace(scene, face);
   useLipSync(face.morphMeshes, track, getTime, speaking);
 
   useEffect(() => {
@@ -288,8 +288,10 @@ function CharacterModel({
       talkAction.current.setEffectiveWeight(talkW);
     }
 
-    if (!state.paused) {
-      mixerRef.current?.update(delta);
+    if (!state.paused && mixerRef.current) {
+      mixerRef.current.update(delta);
+      // The mixer rewrites head/eye rotation every frame, so gaze must be layered after it.
+      applyGaze(face, gaze.current);
     }
 
     if (wPoint > 0.01 && !state.reducedMotion) {

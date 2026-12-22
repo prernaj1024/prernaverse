@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { getStageState } from "@/stage/store";
 import { STAGE_TIMING, activeBodyClip, activeExpression } from "@/stage/machine";
@@ -18,10 +18,24 @@ type FaceMeshes = {
   rightEye?: THREE.Object3D;
 };
 
+export type Gaze = { yaw: number; pitch: number };
+
+/** After this long without pointer movement she looks back at the camera. */
+const GAZE_IDLE_MS = 4000;
+
+const _headWorld = new THREE.Vector3();
+const _gazeEuler = new THREE.Euler();
+const _gazeQuat = new THREE.Quaternion();
+const _parentQuat = new THREE.Quaternion();
+const _parentInv = new THREE.Quaternion();
+
 export function useFace(_root: THREE.Object3D | null, face: FaceMeshes) {
-  const pointer = useRef({ x: 0, y: 0 });
+  const pointer = useRef({ clientX: 0, clientY: 0, movedAt: -Infinity });
+  const gaze = useRef<Gaze>({ yaw: 0, pitch: 0 });
   const faceRef = useRef(face);
   const current = useRef<Record<string, number>>({});
+  const camera = useThree((s) => s.camera);
+  const gl = useThree((s) => s.gl);
 
   useEffect(() => {
     faceRef.current = face;
@@ -30,8 +44,9 @@ export function useFace(_root: THREE.Object3D | null, face: FaceMeshes) {
   useEffect(() => {
     if (!face.morphMeshes.length) return;
     const onMove = (event: PointerEvent) => {
-      pointer.current.x = (event.clientX / window.innerWidth) * 2 - 1;
-      pointer.current.y = -((event.clientY / window.innerHeight) * 2 - 1);
+      pointer.current.clientX = event.clientX;
+      pointer.current.clientY = event.clientY;
+      pointer.current.movedAt = performance.now();
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
@@ -121,28 +136,50 @@ export function useFace(_root: THREE.Object3D | null, face: FaceMeshes) {
       (presenting || state.presence !== "speaking") &&
       EYE_CONTACT_MOVES.has(clip);
 
-    if (!head || !allowGaze) {
-      if (head) {
-        head.rotation.y = THREE.MathUtils.lerp(head.rotation.y, 0, 0.1);
-        head.rotation.x = THREE.MathUtils.lerp(head.rotation.x, 0, 0.1);
-      }
-      return;
-    }
+    let yaw = 0;
+    let pitch = 0;
+    if (head && allowGaze) {
+      // Aim from her head's on-screen position, not the window centre.
+      head.getWorldPosition(_headWorld);
+      _headWorld.project(camera);
+      const rect = gl.domElement.getBoundingClientRect();
+      const headX = rect.left + ((_headWorld.x + 1) / 2) * rect.width;
+      const headY = rect.top + ((1 - _headWorld.y) / 2) * rect.height;
+      const idle = performance.now() - pointer.current.movedAt > GAZE_IDLE_MS;
+      const dx = idle ? 0 : (pointer.current.clientX - headX) / (window.innerWidth / 2);
+      const dy = idle ? 0 : (headY - pointer.current.clientY) / (window.innerHeight / 2);
 
-    // During a project talk, glance toward the slide (viewer's right).
-    const yaw = presenting
-      ? THREE.MathUtils.clamp(0.28 + pointer.current.x * 0.12, 0.12, 0.48)
-      : THREE.MathUtils.clamp(pointer.current.x * 0.35, -0.44, 0.44);
-    const pitch = THREE.MathUtils.clamp(pointer.current.y * 0.2, -0.26, 0.26);
-    head.rotation.y = THREE.MathUtils.lerp(head.rotation.y, yaw, 0.08);
-    head.rotation.x = THREE.MathUtils.lerp(head.rotation.x, pitch, 0.08);
-
-    const { leftEye, rightEye } = faceRef.current;
-    if (leftEye && rightEye) {
-      leftEye.rotation.y = yaw * 0.35;
-      rightEye.rotation.y = yaw * 0.35;
-      leftEye.rotation.x = pitch * 0.35;
-      rightEye.rotation.x = pitch * 0.35;
+      // During a project talk, glance toward the slide (viewer's right).
+      yaw = presenting
+        ? THREE.MathUtils.clamp(0.28 + dx * 0.12, 0.12, 0.48)
+        : THREE.MathUtils.clamp(dx * 0.5, -0.5, 0.5);
+      pitch = THREE.MathUtils.clamp(dy * 0.3, -0.25, 0.25);
     }
+    const g = 1 - Math.exp(-delta * 5);
+    gaze.current.yaw += (yaw - gaze.current.yaw) * g;
+    gaze.current.pitch += (pitch - gaze.current.pitch) * g;
   });
+
+  return gaze;
+}
+
+/** Rotate a bone by a world-space yaw/pitch; the rig's bone axes are not aligned with the world. */
+function turnInWorld(bone: THREE.Object3D, yaw: number, pitch: number) {
+  const parent = bone.parent;
+  if (!parent) return;
+  parent.updateWorldMatrix(true, false);
+  parent.getWorldQuaternion(_parentQuat);
+  // Up is -X in world space because she faces +Z toward the camera.
+  _gazeEuler.set(-pitch, yaw, 0, "YXZ");
+  _gazeQuat.setFromEuler(_gazeEuler);
+  _gazeQuat.premultiply(_parentInv.copy(_parentQuat).invert()).multiply(_parentQuat);
+  bone.quaternion.premultiply(_gazeQuat);
+}
+
+/** Layer the gaze on top of the animation pose; call after the mixer has updated this frame. */
+export function applyGaze(face: FaceMeshes, gaze: Gaze) {
+  const { head, leftEye, rightEye } = face;
+  if (Math.abs(gaze.yaw) < 1e-4 && Math.abs(gaze.pitch) < 1e-4) return;
+  if (head) turnInWorld(head, gaze.yaw, gaze.pitch);  if (leftEye) turnInWorld(leftEye, gaze.yaw * 0.35, gaze.pitch * 0.35);
+  if (rightEye) turnInWorld(rightEye, gaze.yaw * 0.35, gaze.pitch * 0.35);
 }
