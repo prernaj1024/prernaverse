@@ -2,14 +2,35 @@
 
 type PlayHandle = {
   stop: (fadeMs?: number) => void;
+  /** Tear down this clip only; never touches a newer clip that replaced it. */
+  release: () => void;
   getTime: () => number;
   duration: number;
 };
 
+/** Thrown when a newer play request (or a stop) replaced this clip while it was loading. */
+export class VoiceSupersededError extends Error {
+  constructor() {
+    super("Voice superseded");
+    this.name = "VoiceSupersededError";
+  }
+}
+
 let sharedContext: AudioContext | null = null;
 let unlocked = false;
 let activeEl: HTMLAudioElement | null = null;
+/** Clip that is still loading; only the latest request may start playing. */
+let pendingEl: HTMLAudioElement | null = null;
+let playToken = 0;
 let fadeTimer: number | null = null;
+let fadingEl: HTMLAudioElement | null = null;
+
+function cancelPending() {
+  playToken += 1;
+  const el = pendingEl;
+  pendingEl = null;
+  if (el) detachElement(el);
+}
 
 function getContext() {
   if (typeof window === "undefined") return null;
@@ -56,11 +77,15 @@ export async function unlockAudio() {
   return true;
 }
 
+/** Cut any clip that is mid fade-out; cancelling only its timer would leave it playing. */
 function clearFade() {
   if (fadeTimer !== null) {
     window.clearTimeout(fadeTimer);
     fadeTimer = null;
   }
+  const el = fadingEl;
+  fadingEl = null;
+  if (el) detachElement(el);
 }
 
 function detachElement(el: HTMLAudioElement) {
@@ -72,6 +97,7 @@ function detachElement(el: HTMLAudioElement) {
 
 /** Tear down the active clip immediately so the browser cannot replay it later. */
 export function releaseVoice() {
+  cancelPending();
   const el = activeEl;
   activeEl = null;
   clearFade();
@@ -79,6 +105,7 @@ export function releaseVoice() {
 }
 
 export function stopVoice(fadeMs = 80) {
+  cancelPending();
   const el = activeEl;
   activeEl = null;
   if (!el) return;
@@ -91,6 +118,7 @@ export function stopVoice(fadeMs = 80) {
 
   const startVol = el.volume;
   const started = performance.now();
+  fadingEl = el;
   const tick = () => {
     const t = Math.min(1, (performance.now() - started) / fadeMs);
     el.volume = Math.max(0, startVol * (1 - t));
@@ -98,6 +126,8 @@ export function stopVoice(fadeMs = 80) {
       fadeTimer = window.setTimeout(tick, 16);
       return;
     }
+    fadeTimer = null;
+    if (fadingEl === el) fadingEl = null;
     detachElement(el);
   };
   fadeTimer = window.setTimeout(tick, 16);
@@ -130,9 +160,17 @@ export async function resumeVoice() {
 async function playAudioElement(el: HTMLAudioElement, muted: boolean, label: string): Promise<PlayHandle> {
   stopVoice(40);
   clearFade();
+  const token = playToken;
+  pendingEl = el;
+  const superseded = () => {
+    if (token === playToken) return false;
+    detachElement(el);
+    return true;
+  };
 
   const ctx = getContext();
   if (ctx?.state === "suspended") await ctx.resume();
+  if (superseded()) throw new VoiceSupersededError();
 
   el.preload = "auto";
   el.volume = muted ? 0 : 1;
@@ -159,18 +197,25 @@ async function playAudioElement(el: HTMLAudioElement, muted: boolean, label: str
     el.addEventListener("canplaythrough", onReady);
     el.addEventListener("error", onError);
     el.load();
+  }).catch((error: unknown) => {
+    if (superseded()) throw new VoiceSupersededError();
+    throw error;
   });
+  if (superseded()) throw new VoiceSupersededError();
 
   try {
     await el.play();
   } catch (error) {
+    if (superseded()) throw new VoiceSupersededError();
     // Retry once after resume — common after tab backgrounding.
     if (ctx?.state === "suspended") await ctx.resume();
     await el.play().catch(() => {
       throw error instanceof Error ? error : new Error(String(error));
     });
   }
+  if (superseded()) throw new VoiceSupersededError();
 
+  if (pendingEl === el) pendingEl = null;
   activeEl = el;
   const duration = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : 4;
 
@@ -185,6 +230,13 @@ async function playAudioElement(el: HTMLAudioElement, muted: boolean, label: str
   return {
     duration,
     stop: stopVoice,
+    release() {
+      if (activeEl === el) {
+        activeEl = null;
+        clearFade();
+      }
+      detachElement(el);
+    },
     getTime() {
       if (activeEl !== el) return duration;
       if (el.ended) return duration;

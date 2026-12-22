@@ -14,10 +14,10 @@ import { getStageState, useStageStore } from "@/stage/store";
 import { scrollToStation } from "@/stage/useStationScroll";
 import { approxVisemesFromText } from "@/voice/approx-visemes";
 import {
+  VoiceSupersededError,
   pauseVoice,
   playVoice,
   playVoiceBlob,
-  releaseVoice,
   resumeVoice,
   setVoiceMuted,
   stopVoice,
@@ -55,8 +55,11 @@ export function useSpeechPlayer() {
   const queueRef = useRef<DialogueLineId[]>([]);
   const playingRef = useRef(false);
   const revokeRef = useRef<(() => void) | null>(null);
+  /** Bumped by every new request and by stop; older requests bail out instead of talking over it. */
+  const sessionRef = useRef(0);
 
   const stop = useCallback(() => {
+    sessionRef.current += 1;
     stopVoice(80);
     revokeRef.current?.();
     revokeRef.current = null;
@@ -101,9 +104,10 @@ export function useSpeechPlayer() {
   }, []);
 
   const playLine = useCallback(
-    async (lineId: DialogueLineId, options?: PlayLinesOptions) => {
+    async (lineId: DialogueLineId, session: number, options?: PlayLinesOptions) => {
+      const stale = () => session !== sessionRef.current;
       await waitWhilePaused(playingRef);
-      if (queueRef.current[0] !== lineId) return;
+      if (stale() || queueRef.current[0] !== lineId) return;
 
       const line = dialogueById[lineId];
       const presenting = getStageState().workMode === "present";
@@ -138,6 +142,7 @@ export function useSpeechPlayer() {
       } catch {
         viseme = null;
       }
+      if (stale()) return;
 
       const muted = getStageState().audio === "off";
       try {
@@ -148,10 +153,15 @@ export function useSpeechPlayer() {
             handle = await playVoice(url, muted);
             break;
           } catch (error) {
+            if (error instanceof VoiceSupersededError) return;
             lastError = error;
           }
         }
         if (!handle) throw lastError ?? new Error(`Voice missing: ${lineId}`);
+        if (stale()) {
+          handle.release();
+          return;
+        }
 
         // Respect Pause if it was pressed while the clip was starting.
         if (getStageState().paused) pauseVoice();
@@ -160,8 +170,9 @@ export function useSpeechPlayer() {
         getTimeRef.current = () => handle.getTime();
         playingRef.current = true;
         await waitUntilDone(() => handle.getTime(), handle.duration);
-        releaseVoice();
+        handle.release();
       } catch {
+        if (stale()) return;
         // No audio asset yet: hold caption for an estimated duration.
         setTrack(viseme);
         let held = 0;
@@ -169,7 +180,7 @@ export function useSpeechPlayer() {
           viseme?.duration ?? Math.max(2, line.spoken.split(/\s+/).length * 0.38);
         getTimeRef.current = () => held;
         playingRef.current = true;
-        while (playingRef.current && held < duration) {
+        while (playingRef.current && !stale() && held < duration) {
           if (getStageState().paused) {
             await sleep(80);
             continue;
@@ -177,8 +188,8 @@ export function useSpeechPlayer() {
           await sleep(50);
           held = Math.min(duration, held + 0.05);
         }
-        releaseVoice();
       }
+      if (stale()) return;
 
       if (queueRef.current[0] === lineId) queueRef.current.shift();
       if (!queueRef.current.length) {
@@ -192,7 +203,13 @@ export function useSpeechPlayer() {
 
   const playLines = useCallback(
     async (lineIds: readonly DialogueLineId[], options?: PlayLinesOptions) => {
+      const session = ++sessionRef.current;
+      const stale = () => session !== sessionRef.current;
+      // Cut the previous answer right away so repeated clicks never overlap.
+      stopVoice(60);
+      queueRef.current = [];
       await unlockAudio();
+      if (stale()) return;
       dispatch({ type: "unlock-audio" });
       // Do not force Audio on — the chip stays user-controlled mid-talk.
       if (getStageState().audio === "locked") {
@@ -200,16 +217,18 @@ export function useSpeechPlayer() {
       }
       dispatch({ type: "think" });
       await new Promise((resolve) => window.setTimeout(resolve, STAGE_TIMING.thinkMinMs));
+      if (stale()) return;
       queueRef.current = [...lineIds];
       playingRef.current = true;
       for (let index = 0; index < lineIds.length; index += 1) {
         const id = lineIds[index];
-        if (queueRef.current[0] !== id) break;
+        if (stale() || queueRef.current[0] !== id) break;
         await waitWhilePaused(playingRef);
-        if (queueRef.current[0] !== id) break;
-        await playLine(id, options);
+        if (stale() || queueRef.current[0] !== id) break;
+        await playLine(id, session, options);
         // Brief beat between presentation slides so Point + projection can settle.
         if (
+          !stale() &&
           playingRef.current &&
           index < lineIds.length - 1 &&
           getStageState().workMode === "present"
@@ -230,13 +249,19 @@ export function useSpeechPlayer() {
 
   const playLive = useCallback(
     async (options: PlayLiveOptions) => {
+      const session = ++sessionRef.current;
+      const stale = () => session !== sessionRef.current;
+      stopVoice(60);
+      queueRef.current = [];
       await unlockAudio();
+      if (stale()) return;
       dispatch({ type: "unlock-audio" });
       if (getStageState().audio === "locked") {
         dispatch({ type: "set-audio", value: "on" });
       }
       dispatch({ type: "think" });
       await new Promise((resolve) => window.setTimeout(resolve, STAGE_TIMING.thinkMinMs));
+      if (stale()) return;
 
       queueRef.current = [];
       revokeRef.current?.();
@@ -253,6 +278,11 @@ export function useSpeechPlayer() {
       const muted = getStageState().audio === "off";
       try {
         const handle = await playVoiceBlob(options.audio, muted);
+        if (stale()) {
+          handle.release();
+          handle.revoke();
+          return;
+        }
         revokeRef.current = () => handle.revoke();
         if (getStageState().paused) pauseVoice();
         const viseme = approxVisemesFromText("live", options.text, handle.duration);
@@ -260,18 +290,19 @@ export function useSpeechPlayer() {
         getTimeRef.current = () => handle.getTime();
         playingRef.current = true;
         await waitUntilDone(() => handle.getTime(), handle.duration);
-        releaseVoice();
+        handle.release();
         handle.revoke();
         revokeRef.current = null;
-      } catch {
+      } catch (error) {
+        if (error instanceof VoiceSupersededError || stale()) return;
         const start = performance.now();
         const duration = Math.max(2, options.text.split(/\s+/).length * 0.38);
         setTrack(approxVisemesFromText("live", options.text, duration));
         getTimeRef.current = () => (performance.now() - start) / 1000;
         playingRef.current = true;
         await new Promise((resolve) => window.setTimeout(resolve, duration * 1000));
-        releaseVoice();
       }
+      if (stale()) return;
 
       playingRef.current = false;
       setTrack(null);
