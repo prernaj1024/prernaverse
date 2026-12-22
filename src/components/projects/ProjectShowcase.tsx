@@ -153,7 +153,7 @@ export function ProjectShowcase() {
           </div>
 
           <div className="flex min-h-0 flex-1 flex-row items-end gap-3 sm:gap-5 lg:gap-8">
-            <div className="relative z-20 h-[min(34svh,240px)] w-[42%] max-w-[300px] shrink-0 sm:w-[34%] lg:h-[min(62svh,560px)] lg:w-[300px]">
+            <div className="relative z-20 h-[min(36svh,260px)] w-[42%] max-w-[300px] shrink-0 sm:w-[34%] lg:h-[min(66svh,600px)] lg:w-[360px] lg:max-w-[360px]">
               <p className="mb-2 text-[0.65rem] font-medium uppercase tracking-[0.16em] text-ink/55">
                 Presenter
               </p>

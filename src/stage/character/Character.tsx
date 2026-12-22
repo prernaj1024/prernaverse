@@ -7,6 +7,7 @@ import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js
 import * as THREE from "three";
 import { MODEL_PATHS } from "@/stage/character/model-contract";
 import { collectMorphMeshes } from "@/stage/character/morph-targets";
+import { PRESENT_BODY_TURN, isPresentPointBeat } from "@/stage/character/performance";
 import { applyGaze, useFace } from "@/stage/character/useFace";
 import { useLipSync } from "@/stage/character/useLipSync";
 import { getStageState, useStageStore } from "@/stage/store";
@@ -135,6 +136,8 @@ function CharacterModel({
   const waveBlend = useRef(0);
   const pointBlend = useRef(0);
   const talkBlend = useRef(0);
+  const turnBlend = useRef(0);
+  const turnRef = useRef<THREE.Group>(null);
   const waveLatch = useRef(false);
 
   const scene = useMemo(() => {
@@ -177,7 +180,7 @@ function CharacterModel({
     };
   }, [scene]);
 
-  const gaze = useFace(scene, face);
+  const gaze = useFace(scene, face, cloneScene);
   useLipSync(face.morphMeshes, track, getTime, speaking);
 
   useEffect(() => {
@@ -228,10 +231,14 @@ function CharacterModel({
     };
   }, [scene, gltf.animations]);
 
-  useFrame((_, delta) => {
+  useFrame(({ clock }, delta) => {
     const state = getStageState();
     const ease = (want: boolean, current: number, up: number, down: number) =>
       THREE.MathUtils.lerp(current, want ? 1 : 0, 1 - Math.exp(-(want ? up : down) * delta));
+
+    const presenter = cloneScene && state.workMode === "present";
+    turnBlend.current = ease(presenter && !state.reducedMotion, turnBlend.current, 3, 3);
+    if (turnRef.current) turnRef.current.rotation.y = turnBlend.current * PRESENT_BODY_TURN;
 
     if (state.paused || state.reducedMotion) {
       waveBlend.current = ease(false, waveBlend.current, 8, 5);
@@ -239,12 +246,10 @@ function CharacterModel({
       talkBlend.current = ease(false, talkBlend.current, 8, 5);
     } else {
       const wantWave = state.greeting || state.gesture === "Wave";
-      const wantPoint =
-        state.gesture === "Point" ||
-        (cloneScene &&
-          state.workMode === "present" &&
-          state.presence === "speaking" &&
-          !wantWave);
+      // Every slide line carries Point; the presenter turns that into beats instead of a held arm.
+      const wantPoint = presenter
+        ? state.presence === "speaking" && !wantWave && isPresentPointBeat(clock.elapsedTime)
+        : state.gesture === "Point";
       const wantTalk =
         !wantWave &&
         !wantPoint &&
@@ -300,7 +305,11 @@ function CharacterModel({
     }
   });
 
-  return <primitive object={scene} />;
+  return (
+    <group ref={turnRef}>
+      <primitive object={scene} />
+    </group>
+  );
 }
 
 function CharacterLoader({

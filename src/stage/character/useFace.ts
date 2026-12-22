@@ -8,6 +8,8 @@ import { STAGE_TIMING, activeBodyClip, activeExpression } from "@/stage/machine"
 import {
   ARKIT_EXPRESSIONS,
   EYE_CONTACT_MOVES,
+  PRESENT_BODY_TURN,
+  isPresentPointBeat,
 } from "@/stage/character/performance";
 import { setMorph } from "@/stage/character/morph-targets";
 
@@ -29,7 +31,7 @@ const _gazeQuat = new THREE.Quaternion();
 const _parentQuat = new THREE.Quaternion();
 const _parentInv = new THREE.Quaternion();
 
-export function useFace(_root: THREE.Object3D | null, face: FaceMeshes) {
+export function useFace(_root: THREE.Object3D | null, face: FaceMeshes, presenter = false) {
   const pointer = useRef({ clientX: 0, clientY: 0, movedAt: -Infinity });
   const gaze = useRef<Gaze>({ yaw: 0, pitch: 0 });
   const faceRef = useRef(face);
@@ -87,7 +89,7 @@ export function useFace(_root: THREE.Object3D | null, face: FaceMeshes) {
     };
   }, [face.morphMeshes.length]);
 
-  useFrame((_, delta) => {
+  useFrame(({ clock }, delta) => {
     const meshes = faceRef.current.morphMeshes;
     if (!meshes.length) return;
 
@@ -149,10 +151,15 @@ export function useFace(_root: THREE.Object3D | null, face: FaceMeshes) {
       const dx = idle ? 0 : (pointer.current.clientX - headX) / (window.innerWidth / 2);
       const dy = idle ? 0 : (headY - pointer.current.clientY) / (window.innerHeight / 2);
 
-      // During a project talk, glance toward the slide (viewer's right).
-      yaw = presenting
-        ? THREE.MathUtils.clamp(0.28 + dx * 0.12, 0.12, 0.48)
-        : THREE.MathUtils.clamp(dx * 0.5, -0.5, 0.5);
+      if (presenter && presenting) {
+        // Her body already faces the slide: look at it while pointing, otherwise back at the viewer.
+        const atSlide = state.presence === "speaking" && isPresentPointBeat(clock.elapsedTime);
+        yaw = atSlide ? 0.15 : THREE.MathUtils.clamp(-PRESENT_BODY_TURN * 0.8 + dx * 0.12, -0.5, -0.2);
+      } else if (presenting) {
+        yaw = THREE.MathUtils.clamp(0.28 + dx * 0.12, 0.12, 0.48);
+      } else {
+        yaw = THREE.MathUtils.clamp(dx * 0.5, -0.5, 0.5);
+      }
       pitch = THREE.MathUtils.clamp(dy * 0.3, -0.25, 0.25);
     }
     const g = 1 - Math.exp(-delta * 5);

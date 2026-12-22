@@ -52,10 +52,10 @@ export function PresenterCanvas({
         outputColorSpace: THREE.SRGBColorSpace,
       }}
       // Framed for the presenter column; character turns toward the projection.
-      camera={{ fov: 30, near: 0.05, far: 40, position: [0.05, 1.42, 3.35] }}
+      camera={{ fov: 30, near: 0.05, far: 40, position: [0.12, 1.36, 2.75] }}
       onCreated={({ gl, camera }) => {
         gl.setClearColor("#000000", 0);
-        camera.lookAt(0.05, 1.2, 0);
+        camera.lookAt(0.12, 1.18, 0);
       }}
     >
       <StudioLights />

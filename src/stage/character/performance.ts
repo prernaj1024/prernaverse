@@ -176,6 +176,17 @@ export function resolveAvailableClip(
   return (first as BodyClipName) ?? "Idle";
 }
 
+/** Yaw (radians) the presenter's body turns toward the projection screen. */
+export const PRESENT_BODY_TURN = 0.45;
+
+const PRESENT_POINT_CYCLE_S = 6;
+
+/** While presenting she points at the slide in short beats, then talks with her hands. */
+export function isPresentPointBeat(elapsedSeconds: number) {
+  const t = elapsedSeconds % PRESENT_POINT_CYCLE_S;
+  return t > 0.5 && t < 2.6;
+}
+
 /** Moves calm enough to keep eye contact (Avatar Studio EYE_CONTACT set + Listen). */
 export const EYE_CONTACT_MOVES = new Set<BodyClipName>([
   "Idle",
